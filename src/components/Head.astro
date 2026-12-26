@@ -1,0 +1,86 @@
+---
+import { canonical, href, assetUrl, jsonLd } from '@/lib/site';
+import unboundedFont from '@/assets/fonts/unbounded-latin-wght-normal.woff2?url';
+import instrumentFont from '@/assets/fonts/instrument-sans-latin-wght-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  fullTitle?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  fullTitle = `${title} | CDPC Puchong`,
+  type = 'website',
+  jsonLd: extraLd = [],
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = canonical(path);
+const sameAs = ['https://www.facebook.com/CDPCpuchong/'];
+
+const churchLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Church',
+  '@id': canonical('#church'),
+  name: 'City Discipleship Presbyterian Church (CDPC) Puchong',
+  alternateName: ['CDPC Puchong', 'City Discipleship Presbyterian Church'],
+  url: canonical(''),
+  logo: assetUrl('brand/cdpc-logo.png'),
+  image: assetUrl('brand/cdpc-logo.png'),
+  description:
+    'A diverse family rooted in Christ, renewed by grace, gathering in Bandar Puchong Jaya, Selangor for Christ-centred worship, Scripture-based preaching and grace-enabled spirituality.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya',
+    addressLocality: 'Puchong',
+    addressRegion: 'Selangor',
+    postalCode: '47170',
+    addressCountry: 'MY',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 3.046102096929712,
+    longitude: 101.61840197363816,
+  },
+  sameAs,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'General enquiries',
+    telephone: '+60 18-929 2150',
+    url: 'https://wa.me/60189292150',
+  },
+};
+
+const blocks = [churchLd, ...extraLd];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonicalUrl} />
+<meta name="theme-color" content="#071c15" />
+<meta name="color-scheme" content="light" />
+<meta name="generator" content={Astro.generator} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="CDPC Puchong" />
+<meta property="og:locale" content="en_MY" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={assetUrl('brand/cdpc-logo.png')} />
+<meta property="og:image:alt" content="CDPC Puchong logo" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+<link rel="preload" href={unboundedFont} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={instrumentFont} as="font" type="font/woff2" crossorigin />
+{blocks.map((block) => <script type="application/ld+json" set:html={jsonLd(block)} />)}

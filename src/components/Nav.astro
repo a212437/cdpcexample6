@@ -1,0 +1,923 @@
+---
+import { href } from '@/lib/site';
+
+interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+
+const explore = [
+  { label: 'Who we are', path: 'who-we-are/', note: 'A diverse family rooted in Christ' },
+  { label: 'What we believe', path: 'what-we-believe/', note: 'The story we live in' },
+  { label: 'Leadership', path: 'leadership/', note: 'Pastor, elders and deacons' },
+  { label: 'Sermons', path: 'sermons/', note: 'Teaching for the whole of life' },
+  { label: 'News', path: 'news/', note: 'Keeping in step with the church' },
+  { label: 'Contact', path: 'contact/', note: 'We would love to hear from you' },
+];
+
+const gather = [
+  { label: 'Worship', path: 'worship/', note: 'Christ-centred worship' },
+  { label: 'Events', path: 'events/', note: 'Weekly gatherings and the church calendar' },
+  { label: 'Where we gather', path: 'where-we-gather/', note: 'IOI Boulevard, Bandar Puchong Jaya' },
+  { label: 'Children’s library', path: 'childrens-library/', note: 'English books and Story Time' },
+];
+
+const isCurrent = (match: string) => route === match || route.startsWith(match);
+const exploreCurrent = explore.some((link) => isCurrent('/' + link.path));
+const gatherCurrent = gather.some((link) => isCurrent('/' + link.path));
+const sermonsCurrent = isCurrent('/sermons/');
+---
+
+<header class="site-header on-dark" data-pagefind-ignore>
+  <div class="wrap site-header__bar">
+    <a class="brand" href={href('')} aria-label="CDPC Puchong, home">
+      <img
+        class="brand__fish"
+        src={href('brand/fish-mark.svg')}
+        alt=""
+        width="86"
+        height="31"
+        decoding="async"
+      />
+      <span class="brand__name">CDPC Puchong</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul class="nav-desktop__list">
+        <li>
+          <details class="nav-group" data-nav-group>
+            <summary class:list={['nav-link', 'nav-group__toggle', { 'is-section': exploreCurrent }]} aria-current={exploreCurrent ? 'true' : undefined}>
+              Explore
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 4.25 6 8.25 10 4.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+              </svg>
+            </summary>
+            <div class="nav-panel nav-panel--explore">
+              <ul class="nav-panel__list">
+                {explore.map((link) => (
+                  <li>
+                    <a
+                      class="nav-panel__link"
+                      href={href(link.path)}
+                      aria-current={isCurrent('/' + link.path) ? 'page' : undefined}
+                    >
+                      <span class="nav-panel__label">{link.label}</span>
+                      <span class="nav-panel__note">{link.note}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <a
+            class:list={['nav-link', { 'is-current': sermonsCurrent }]}
+            href={href('sermons/')}
+            aria-current={route === '/sermons/' ? 'page' : undefined}
+          >Sermons</a>
+        </li>
+        <li>
+          <details class="nav-group" data-nav-group>
+            <summary class:list={['nav-link', 'nav-group__toggle', { 'is-section': gatherCurrent }]} aria-current={gatherCurrent ? 'true' : undefined}>
+              Gather
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2 4.25 6 8.25 10 4.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+              </svg>
+            </summary>
+            <div class="nav-panel nav-panel--gather">
+              <ul class="nav-panel__list">
+                {gather.map((link) => (
+                  <li>
+                    <a
+                      class="nav-panel__link"
+                      href={href(link.path)}
+                      aria-current={isCurrent('/' + link.path) ? 'page' : undefined}
+                    >
+                      <span class="nav-panel__label">{link.label}</span>
+                      <span class="nav-panel__note">{link.note}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="nav-search" type="button" data-search-open aria-label="Search the site">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <circle cx="7.5" cy="7.5" r="5.25" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M11.5 11.5 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+        </svg>
+        <span class="nav-search__label">Search</span>
+      </button>
+      <a class="btn btn--primary nav-hello" href={href('contact/')}>Say hello</a>
+
+      <details class="mobile-nav" data-mobile-nav>
+        <summary class="mobile-nav__toggle" aria-label="Open menu">
+          <span class="mobile-nav__open-label">Menu</span>
+          <span class="mobile-nav__close-label">Close</span>
+          <svg class="mobile-nav__icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path class="mobile-nav__bar-1" d="M2 5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+            <path class="mobile-nav__bar-2" d="M2 13h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </summary>
+        <div class="mobile-nav__panel on-dark">
+          <nav aria-label="Menu">
+            <p class="mobile-nav__head">Explore</p>
+            <ul class="mobile-nav__list">
+              {explore.map((link) => (
+                <li>
+                  <a
+                    href={href(link.path)}
+                    aria-current={route === '/' + link.path || route.startsWith('/' + link.path) ? 'page' : undefined}
+                  >{link.label}</a>
+                </li>
+              ))}
+            </ul>
+            <p class="mobile-nav__head">Gather</p>
+            <ul class="mobile-nav__list">
+              {gather.map((link) => (
+                <li>
+                  <a
+                    href={href(link.path)}
+                    aria-current={route === '/' + link.path || route.startsWith('/' + link.path) ? 'page' : undefined}
+                  >{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div class="mobile-nav__foot">
+            <a class="btn btn--primary" href={href('contact/')}>Say hello</a>
+            <a class="mobile-nav__wa" href="https://wa.me/60189292150" rel="noopener">WhatsApp +60 18-929 2150</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <dialog class="search-dialog" data-search-dialog aria-labelledby="search-heading">
+    <div class="search-dialog__top">
+      <h2 class="search-dialog__heading" id="search-heading">Search</h2>
+      <button class="search-dialog__close" type="button" data-search-close>Close</button>
+    </div>
+    <form class="search-dialog__form" role="search" data-search-form>
+      <label class="visually-hidden" for="site-search">Search sermons, people and pages</label>
+      <input
+        class="search-dialog__input"
+        id="site-search"
+        name="q"
+        type="search"
+        placeholder="Sermons, people, pages"
+        autocomplete="off"
+        spellcheck="false"
+        data-search-input
+      />
+    </form>
+    <p class="search-dialog__status" role="status" aria-live="polite" data-search-status>Search sermons, people and pages.</p>
+    <ul class="search-results" data-search-results></ul>
+  </dialog>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    background: var(--color-forest-950);
+    color: var(--color-paper);
+    border-bottom: var(--border-1) solid var(--color-hairline-dark);
+  }
+
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-height);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    text-decoration: none;
+    color: var(--color-paper);
+    flex-shrink: 0;
+  }
+
+  .brand__fish {
+    width: 3.5rem;
+    height: auto;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-desktop__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--color-paper);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    border-radius: var(--radius-1);
+    box-shadow: inset 0 -3px 0 transparent;
+    transition: color var(--dur-1) linear, background-color var(--dur-1) linear, box-shadow var(--dur-1) linear;
+  }
+
+  .nav-link:hover {
+    background: var(--color-forest-800);
+    color: var(--color-paper);
+  }
+
+  .nav-link.is-current,
+  .nav-link.is-section {
+    box-shadow: inset 0 -3px 0 var(--color-sun);
+    color: var(--color-sun);
+  }
+
+  .nav-link[aria-current='page'] {
+    box-shadow: inset 0 -3px 0 var(--color-sun);
+    color: var(--color-sun);
+  }
+
+  .nav-group {
+    position: relative;
+  }
+
+  /* Closed disclosure panels must not keep a layout box (also keeps hidden links out of viewport checks). */
+  .nav-group:not([open]) > .nav-panel,
+  .mobile-nav:not([open]) > .mobile-nav__panel {
+    display: none;
+  }
+
+  .nav-group__toggle {
+    list-style: none;
+  }
+
+  .nav-group__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-chevron {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .nav-group[open] .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-group[open] > .nav-group__toggle {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .nav-panel {
+    position: absolute;
+    top: calc(100% + var(--space-3));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(34rem, calc(100vw - 3rem));
+    padding: var(--space-4);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: var(--border-2) solid var(--color-ink);
+    border-radius: var(--radius-0);
+    box-shadow: var(--shadow-plate);
+  }
+
+  .nav-panel::before {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--space-4));
+    left: 0;
+    right: 0;
+    height: var(--space-4);
+  }
+
+  .nav-panel--gather {
+    width: min(27rem, calc(100vw - 3rem));
+  }
+
+  .nav-panel__list {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .nav-panel--explore .nav-panel__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-panel__link {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border-radius: var(--radius-1);
+    text-decoration: none;
+    color: var(--color-ink);
+    transition: background-color var(--dur-1) linear;
+  }
+
+  .nav-panel__link:hover {
+    background: var(--color-paper-deep);
+  }
+
+  .nav-panel__link[aria-current='page'] {
+    background: var(--color-sun);
+  }
+
+  .nav-panel__label {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-panel__note {
+    font-size: var(--text-label);
+    line-height: 1.4;
+    color: var(--color-ink-soft);
+  }
+
+  .nav-panel__link[aria-current='page'] .nav-panel__note {
+    color: var(--color-ink);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .nav-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: var(--space-2);
+    background: transparent;
+    color: var(--color-paper);
+    border: var(--border-2) solid var(--color-hairline-dark);
+    border-radius: var(--radius-1);
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color var(--dur-1) linear, border-color var(--dur-1) linear;
+  }
+
+  .nav-search:hover {
+    background: var(--color-forest-800);
+    border-color: var(--color-paper);
+  }
+
+  .nav-search:active {
+    transform: translateY(1px);
+  }
+
+  .nav-search__label {
+    display: none;
+  }
+
+  .nav-hello {
+    display: none;
+  }
+
+  .mobile-nav {
+    order: 3;
+  }
+
+  .mobile-nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-forest-950);
+    background: var(--color-paper);
+    border-radius: var(--radius-1);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mobile-nav__toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-nav__close-label {
+    display: none;
+  }
+
+  .mobile-nav[open] .mobile-nav__open-label {
+    display: none;
+  }
+
+  .mobile-nav[open] .mobile-nav__close-label {
+    display: inline;
+  }
+
+  .mobile-nav[open] .mobile-nav__bar-1 {
+    transform: translateY(4px) rotate(45deg);
+    transform-origin: 9px 9px;
+  }
+
+  .mobile-nav[open] .mobile-nav__bar-2 {
+    transform: translateY(-4px) rotate(-45deg);
+    transform-origin: 9px 9px;
+  }
+
+  .mobile-nav__bar-1,
+  .mobile-nav__bar-2 {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .mobile-nav__panel {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-panel);
+    overflow-y: auto;
+    padding: var(--space-6) var(--gutter) var(--space-10);
+    background: var(--color-forest-950);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .mobile-nav__head {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-label);
+    font-weight: 600;
+    color: var(--color-teal-bright);
+  }
+
+  .mobile-nav__list {
+    margin-bottom: var(--space-6);
+    border-top: var(--border-1) solid var(--color-hairline-dark);
+  }
+
+  .mobile-nav__list a {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding-block: var(--space-2);
+    border-bottom: var(--border-1) solid var(--color-hairline-dark);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.3125rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-paper);
+    text-decoration: none;
+  }
+
+  .mobile-nav__list a[aria-current='page'] {
+    color: var(--color-sun);
+  }
+
+  .mobile-nav__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .mobile-nav__wa {
+    font-size: var(--text-small);
+    color: var(--color-paper);
+  }
+
+  /* Search dialog */
+  .search-dialog {
+    width: min(44rem, calc(100vw - 2rem));
+    max-height: min(84svh, 46rem);
+    margin: auto;
+    padding: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: var(--border-2) solid var(--color-ink);
+    border-radius: var(--radius-0);
+    box-shadow: var(--shadow-plate);
+    overflow: hidden;
+  }
+
+  .search-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-dialog::backdrop {
+    background: var(--color-scrim);
+  }
+
+  .search-dialog__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-forest-950);
+    color: var(--color-paper);
+  }
+
+  .search-dialog__heading {
+    margin: 0;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+  }
+
+  .search-dialog__close {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    background: transparent;
+    color: var(--color-paper);
+    border: var(--border-2) solid var(--color-paper);
+    border-radius: var(--radius-1);
+    font-size: var(--text-label);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .search-dialog__close:hover {
+    background: var(--color-paper);
+    color: var(--color-forest-950);
+  }
+
+  .search-dialog__close:focus-visible {
+    outline-color: var(--color-focus-dark);
+  }
+
+  .search-dialog__input {
+    width: 100%;
+    min-height: 3.75rem;
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 0;
+    border-bottom: var(--border-2) solid var(--color-ink);
+    border-radius: var(--radius-0);
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    appearance: none;
+  }
+
+  .search-dialog__input::placeholder {
+    color: var(--color-muted-light);
+    opacity: 1;
+  }
+
+  .search-dialog__input:focus-visible {
+    outline: var(--border-3) solid var(--color-focus-light);
+    outline-offset: -4px;
+  }
+
+  .search-dialog__status {
+    margin: 0;
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--text-small);
+    color: var(--color-ink-soft);
+    border-bottom: var(--border-1) solid var(--color-hairline-light);
+  }
+
+  .search-results {
+    overflow-y: auto;
+    padding: var(--space-2) var(--space-3) var(--space-4);
+    min-height: 0;
+  }
+
+  .search-results:empty {
+    display: none;
+  }
+
+  .search-results :global(a) {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-3);
+    border-radius: var(--radius-1);
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .search-results :global(a:hover) {
+    background: var(--color-paper-deep);
+  }
+
+  .search-results :global(.search-result__kind) {
+    font-size: var(--text-label);
+    font-weight: 600;
+    color: var(--color-teal-deep);
+  }
+
+  .search-results :global(.search-result__title) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .search-results :global(.search-result__excerpt) {
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  .search-results :global(mark) {
+    background: var(--color-sun);
+    color: var(--color-ink);
+    padding-inline: 2px;
+  }
+
+  @media (max-width: 479px) {
+    .site-header__bar {
+      gap: var(--space-2);
+    }
+
+    .brand {
+      gap: var(--space-1);
+    }
+
+    .brand__fish {
+      width: 2.5rem;
+    }
+
+    .brand__name {
+      font-size: 0.875rem;
+    }
+
+    .nav-actions {
+      gap: var(--space-1);
+    }
+
+    .mobile-nav__toggle {
+      padding-inline: var(--space-3);
+    }
+  }
+
+  @media (max-width: 359px) {
+    .mobile-nav__open-label,
+    .mobile-nav__close-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .mobile-nav__toggle {
+      gap: 0;
+      padding-inline: var(--space-3);
+    }
+  }
+
+  @media (min-width: 480px) {
+    .nav-search {
+      padding-inline: var(--space-3);
+    }
+
+    .nav-search__label {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .nav-desktop {
+      display: block;
+    }
+
+    .nav-hello {
+      display: inline-flex;
+    }
+
+    .mobile-nav {
+      display: none;
+    }
+
+    .brand__fish {
+      width: 4rem;
+    }
+
+    .brand__name {
+      font-size: 1.1875rem;
+    }
+  }
+</style>
+
+<script>
+  const groups = Array.from(document.querySelectorAll<HTMLDetailsElement>('details[data-nav-group]'));
+  const mobileNav = document.querySelector<HTMLDetailsElement>('details[data-mobile-nav]');
+  const dialog = document.querySelector<HTMLDialogElement>('dialog[data-search-dialog]');
+  const input = dialog?.querySelector<HTMLInputElement>('[data-search-input]');
+  const form = dialog?.querySelector<HTMLFormElement>('[data-search-form]');
+  const status = dialog?.querySelector<HTMLElement>('[data-search-status]');
+  const resultsList = dialog?.querySelector<HTMLUListElement>('[data-search-results]');
+
+  // Only one desktop panel open at a time; close on outside click or Escape.
+  for (const group of groups) {
+    group.addEventListener('toggle', () => {
+      if (group.open) {
+        for (const other of groups) if (other !== group) other.open = false;
+      }
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    for (const group of groups) {
+      if (group.open && !group.contains(target)) group.open = false;
+    }
+    if (mobileNav?.open && !mobileNav.contains(target)) mobileNav.open = false;
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const group of groups) {
+      if (group.open) {
+        group.open = false;
+        group.querySelector('summary')?.focus();
+      }
+    }
+    if (mobileNav?.open) {
+      mobileNav.open = false;
+      mobileNav.querySelector('summary')?.focus();
+    }
+  });
+
+  // Search: Pagefind is bundled locally after build; nothing is fetched until asked.
+  type PagefindModule = {
+    search: (query: string) => Promise<{ results: { data: () => Promise<PagefindResult> }[] }>;
+    options?: (opts: Record<string, unknown>) => Promise<void>;
+  };
+  type PagefindResult = {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+  };
+
+  let pagefindPromise: Promise<PagefindModule> | null = null;
+  let searchSeq = 0;
+
+  function loadPagefind(): Promise<PagefindModule> {
+    if (!pagefindPromise) {
+      const url = `${import.meta.env.BASE_URL}pagefind/pagefind.js`;
+      pagefindPromise = import(/* @vite-ignore */ url).then(async (mod: PagefindModule) => {
+        if (typeof mod.options === 'function') {
+          try {
+            await mod.options({ excerptLength: 22, baseUrl: import.meta.env.BASE_URL });
+          } catch {
+            /* options are optional */
+          }
+        }
+        return mod;
+      });
+    }
+    return pagefindPromise;
+  }
+
+  function categoryFor(url: string): string {
+    const path = url.replace(/^.*\/cdpcexample6\//, '').replace(/^\/+/, '');
+    if (path.startsWith('sermons/')) return path === 'sermons/' ? 'Sermons archive' : 'Sermon';
+    if (path.startsWith('leadership/')) return path === 'leadership/' ? 'Leadership' : 'Leader';
+    if (path.startsWith('who-we-are')) return 'Who we are';
+    if (path.startsWith('what-we-believe')) return 'What we believe';
+    if (path.startsWith('events')) return 'Events';
+    if (path.startsWith('worship')) return 'Worship';
+    if (path.startsWith('where-we-gather')) return 'Where we gather';
+    if (path.startsWith('childrens-library')) return 'Children’s library';
+    if (path.startsWith('news')) return 'News';
+    if (path.startsWith('contact')) return 'Contact';
+    if (path.startsWith('privacy')) return 'Privacy';
+    return 'Page';
+  }
+
+  function setStatus(text: string) {
+    if (status) status.textContent = text;
+  }
+
+  async function runSearch(query: string) {
+    if (!resultsList) return;
+    const seq = ++searchSeq;
+    const trimmed = query.trim();
+    if (!trimmed) {
+      resultsList.replaceChildren();
+      setStatus('Search sermons, people and pages.');
+      return;
+    }
+    setStatus('Searching…');
+    try {
+      const pagefind = await loadPagefind();
+      const search = await pagefind.search(trimmed);
+      const top = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+      if (seq !== searchSeq) return;
+      resultsList.replaceChildren();
+      if (!top.length) {
+        setStatus(`No results for “${trimmed}”. Try a book of the Bible, a preacher or a topic.`);
+        return;
+      }
+      setStatus(`${top.length} ${top.length === 1 ? 'result' : 'results'} for “${trimmed}”`);
+      for (const item of top) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = item.url;
+        const kind = document.createElement('span');
+        kind.className = 'search-result__kind';
+        kind.textContent = categoryFor(item.url);
+        const title = document.createElement('span');
+        title.className = 'search-result__title';
+        title.textContent = (item.meta?.title || '').replace(/\s*\|\s*CDPC Puchong\s*$/, '') || item.url;
+        const excerpt = document.createElement('span');
+        excerpt.className = 'search-result__excerpt';
+        excerpt.innerHTML = item.excerpt;
+        a.append(kind, title, excerpt);
+        li.append(a);
+        resultsList.append(li);
+      }
+    } catch {
+      if (seq !== searchSeq) return;
+      resultsList.replaceChildren();
+      setStatus('Search is not available right now.');
+    }
+  }
+
+  let debounce = 0;
+  input?.addEventListener('input', () => {
+    window.clearTimeout(debounce);
+    const value = input.value;
+    debounce = window.setTimeout(() => void runSearch(value), 160);
+  });
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    void runSearch(input?.value || '');
+  });
+
+  function openSearch() {
+    if (!dialog) return;
+    if (mobileNav) mobileNav.open = false;
+    if (!dialog.open) dialog.showModal();
+    window.setTimeout(() => input?.focus(), 30);
+    if (input?.value.trim()) void runSearch(input.value);
+  }
+
+  for (const trigger of document.querySelectorAll<HTMLElement>('[data-search-open]')) {
+    trigger.addEventListener('click', openSearch);
+  }
+
+  dialog?.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  // "/" opens search when not typing in a field.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    const el = event.target as HTMLElement | null;
+    if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+    if (dialog?.open) return;
+    event.preventDefault();
+    openSearch();
+  });
+</script>

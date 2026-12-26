@@ -9,7 +9,7 @@
 
 ## Typefaces (self-hosted)
 
-All three families are licensed under the SIL Open Font Licence 1.1. Licence texts are in `public/fonts/licenses/`.
+All three families are licensed under the SIL Open Font Licence 1.1. Fonts and licence texts live in `src/assets/fonts/` and are bundled into the static build (no font CDN).
 
 | Face | Role | Source | Licence |
 | --- | --- | --- | --- |

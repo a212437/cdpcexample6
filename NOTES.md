@@ -1,15 +1,14 @@
 # NOTES
 
-## Phase 1 — Content harvest (done)
-- Polite crawl (48 requests, 1/sec) of puchong.cdpc.my: 25 pages incl. /links-we, 13 leaders, 465 sermons (24 listing pages, 2017-11-26 to 2026-12-20).
-- Generated `src/content/`: 465 sermon JSON, 13 people, 4 events, 2 news/channel items, page data. Generator: `scripts/build-content.mjs`.
-- Calendar feed harvested; only Prayer (1st Sunday 8:30 AM) + Holy Communion (1st Sunday) recur. News page has no posts.
-- Audio: 194 Spotify-domain, 158 Drive, 108 anchor.fm, 5 missing; labelled honestly. Conflicts and gaps logged in `CONTENT-QUESTIONS.md`, `PHOTO-PERMISSIONS.md`, `CREDITS.md`.
-- Assets: logo PNG + fish mark SVG, one adult-only source photo (cong3). Fonts self-hosted (Unbounded, Instrument Sans, Newsreader, OFL).
+## Done
+- P1 Content harvest: 25 pages, 13 leaders, 465 sermons (2017-11-26 to 2026-12-20), 4 events, 2 news links; data in `src/content/` via `scripts/build-content.mjs`. Gaps logged in `CONTENT-QUESTIONS.md`.
+- P2 Art direction: Hallmark custom "The D is a door" locked in `DESIGN.md`; forest/paper/teal/amber, Unbounded + Instrument Sans + Newsreader italic, square D-frames + fish arcs.
+- P3 Build: Astro 5 static scaffold at `/cdpcexample6/`, self-hosted fonts, tokens, Head/Footer/Nav (explore/gather panels + Pagefind search dialog), `Base.astro`, full home page. sloplint --render: 0 FAIL, 2 REFLEX (long sermon title wraps), 1 WARN (93 words).
 
-## Phase 2 — Art direction (done)
-- Hallmark custom run; sampled logo colours; `DESIGN.md` locks "The D is a door": forest/paper/teal/amber, Unbounded + Instrument Sans + Newsreader italic (scripture only), square D-frames + fish-arc road.
-- Decided: dark forest mastheads and saturated colour fields replace white-document pages; one hero photo with CSS treatment; no stock, no portraits.
+## Decided
+- Home: hero threshold photo D-frame + amber 9:00 AM plate; DNA ledger; five-panel story chord; latest sermon sleeve; gather time plates; 13 monogram leader tiles; say-hello band.
+- Every page reuses `.wrap`, `.page-head`, square D-frames, plates and arcs. `npm run build` = `astro build && pagefind --site dist`.
+- No push until Phase 6.
 
-## Next — Phase 3
-- Astro scaffold + tokens, layout/nav/footer, home page hero to flagship bar; sloplint --render.
+## Next — Phase 4
+- Build remaining pages: who-we-are, what-we-believe, leadership + [slug], sermons + [slug], news, contact, worship, events, where-we-gather, childrens-library, privacy, 404, sitemap, robots.

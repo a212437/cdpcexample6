@@ -1,0 +1,51 @@
+---
+import '@/styles/global.css';
+import Head from '@/components/Head.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  fullTitle?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path = '',
+  fullTitle,
+  type = 'website',
+  jsonLd = [],
+  noindex = false,
+} = Astro.props;
+
+const route = '/' + path.replace(/^\/+/, '');
+---
+
+<!doctype html>
+<html lang="en-MY">
+  <head>
+    <Head
+      title={title}
+      description={description}
+      path={path}
+      fullTitle={fullTitle}
+      type={type}
+      jsonLd={jsonLd}
+      noindex={noindex}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Nav route={route} />
+    <main id="main-content" data-pagefind-body>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

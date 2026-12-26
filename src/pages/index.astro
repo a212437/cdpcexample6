@@ -1,0 +1,1140 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import photo from '@/assets/photos/worship-congregation.jpg';
+import who from '@/content/pages/who-we-are.json';
+import belief from '@/content/pages/what-we-believe.json';
+import site from '@/content/pages/site.json';
+import { href, formatDate, initials } from '@/lib/site';
+
+const sermons = (await getCollection('sermons')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const latest = sermons[0].data;
+const recent = sermons.slice(1, 5).map((s) => s.data);
+const people = (await getCollection('people'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((p) => p.data);
+
+const latestAudioLabel = latest.audioPlatform === 'spotify' ? 'Listen on Spotify' : 'Listen to the audio';
+
+const title = 'CDPC Puchong | City Discipleship Presbyterian Church';
+const description =
+  'CDPC Puchong is a diverse family rooted in Christ, renewed by grace, gathering in Bandar Puchong Jaya, Selangor. Sunday worship at 9:00 AM.';
+---
+
+<Base title={title} fullTitle={title} description={description} path="">
+  <!-- 1 · Hero: the Threshold -->
+  <section class="hero on-forest" aria-labelledby="hero-title">
+    <div class="hero__arc" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 id="hero-title" class="anim-rise">Rooted in Christ, renewed by grace.</h1>
+        <p class="hero__lede anim-rise-2">A diverse family of Jesus followers, gathered in Puchong.</p>
+        <div class="action-row hero__actions anim-rise-3">
+          <a class="btn btn--primary" href={href('where-we-gather/')}>Join us on Sunday</a>
+          <a class="link" href={href(`sermons/${latest.slug}/`)}>Hear the latest sermon</a>
+        </div>
+      </div>
+
+      <figure class="hero__stage">
+        <div class="threshold anim-settle">
+          <Image
+            class="threshold__img"
+            src={photo}
+            alt="A speaker with a microphone at the front of the room, with the congregation seated facing him."
+            widths={[400, 640, 800]}
+            sizes="(min-width: 1000px) 34rem, (min-width: 640px) 28rem, 86vw"
+            format="webp"
+            quality={82}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="hero__plate anim-rise-3">
+          <span class="hero__plate-day">Sundays</span>
+          <span class="hero__plate-time">9:00 AM</span>
+          <span class="hero__plate-place">IOI Boulevard, Bandar Puchong Jaya</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2 · Our DNA -->
+  <section class="dna section on-paper" aria-labelledby="dna-title">
+    <div class="wrap">
+      <div class="dna__head">
+        <h2 id="dna-title">Our DNA</h2>
+        <a class="link" href={href('who-we-are/')}>Who we are</a>
+      </div>
+      <ol class="dna__list">
+        {who.dna.map((item) => (
+          <li class="dna__row">
+            <h3 class="dna__title">{item.title}</h3>
+            <p class="dna__text">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3 · The story we live in -->
+  <section class="story on-dark section" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="story__head">
+        <h2 id="story-title">The story we live in</h2>
+        <div class="story__intro">
+          <p>{belief.lead}</p>
+          <a class="link" href={href('what-we-believe/')}>What we believe</a>
+        </div>
+      </div>
+      <ol class="story__panels">
+        {belief.story.map((item) => (
+          <li class="story__panel">
+            <a href={href(`what-we-believe/#${item.title.toLowerCase()}`)}>
+              <span class="story__word">{item.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 · Sermons -->
+  <section class="sermons section on-paper" aria-labelledby="sermons-title">
+    <div class="wrap">
+      <div class="sermons__head">
+        <h2 id="sermons-title">Teaching for the whole of life</h2>
+        <p class="sermons__lede">We seek to centre ourselves on Christ and the Word.</p>
+      </div>
+      <div class="sermons__grid">
+        <div class="sermons__feature">
+          <article class="sleeve">
+            <div class="sleeve__arc" aria-hidden="true"></div>
+            <div class="sleeve__top">
+              <time datetime={latest.date}>{formatDate(latest.date)}</time>
+              {latest.series && <span class="sleeve__series">{latest.series}</span>}
+            </div>
+            <div class="sleeve__body">
+              <h3 class="sleeve__title">
+                <a href={href(`sermons/${latest.slug}/`)}>{latest.displayTitle}</a>
+              </h3>
+              <p class="sleeve__meta">
+                <span class="sleeve__preacher">{latest.preacher}</span>
+                {latest.scripture && <span class="scripture sleeve__scripture">{latest.scripture}</span>}
+              </p>
+            </div>
+            <div class="sleeve__actions">
+              {latest.audioUrl && (
+                <a class="sleeve__listen" href={latest.audioUrl} target="_blank" rel="noopener noreferrer">
+                  {latestAudioLabel}
+                </a>
+              )}
+              <a class="sleeve__page" href={href(`sermons/${latest.slug}/`)}>Sermon page</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="sermons__copy">
+          <ol class="sermons__list">
+            {recent.map((sermon) => (
+              <li>
+                <a href={href(`sermons/${sermon.slug}/`)}>
+                  <time class="sermons__date" datetime={sermon.date}>{formatDate(sermon.date, 'medium')}</time>
+                  <span class="sermons__name">{sermon.displayTitle}</span>
+                  <span class="sermons__by">{sermon.preacher}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p class="sermons__all"><a class="link" href={href('sermons/')}>All sermons</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Gather -->
+  <section class="gather on-forest section" aria-labelledby="gather-title">
+    <div class="wrap">
+      <h2 id="gather-title" class="gather__title">Gather with us</h2>
+      <div class="gather__grid">
+        <article class="plate plate--sun">
+          <p class="plate__when">Sundays</p>
+          <p class="plate__time">9:00 AM</p>
+          <h3 class="plate__title">Sunday worship</h3>
+          <p class="plate__text">
+            We spend time worshipping God through songs and prayer, and we listen to our pastors and
+            teachers speak words of hope from God’s Word.
+          </p>
+          <a class="link plate__link" href={href('where-we-gather/')}>Where we gather</a>
+        </article>
+
+        <article class="plate plate--paper">
+          <p class="plate__when">Saturdays</p>
+          <p class="plate__time plate__time--small">10:00 AM to 12:00 PM</p>
+          <h3 class="plate__title">Children’s Library</h3>
+          <p class="plate__text">
+            A great collection of English children’s books with a Story Time session for children and
+            adults to enjoy a good book together.
+          </p>
+          <a class="link plate__link" href={href('childrens-library/')}>Children’s library</a>
+        </article>
+
+        <article class="gather__note">
+          <div>
+            <h3>Prayer and Holy Communion</h3>
+            <p>First Sunday of the month. Prayer at 8:30 AM.</p>
+          </div>
+          <a class="link" href={href('events/')}>Events and calendar</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Leadership -->
+  <section class="leaders on-paper-deep section" aria-labelledby="leaders-title">
+    <div class="wrap">
+      <div class="leaders__head">
+        <h2 id="leaders-title">Leadership</h2>
+        <p class="leaders__note">Elders shepherding with care. Deacons serving with love.</p>
+      </div>
+      <ul class="leaders__grid">
+        {people.map((person) => (
+          <li class:list={['leaders__item', { 'leaders__item--feature': person.role === 'Pastor' }]}>
+            <a
+              class:list={[
+                'leader-tile',
+                `leader-tile--${person.role.toLowerCase()}`,
+                { 'leader-tile--feature': person.role === 'Pastor' },
+              ]}
+              href={href(`leadership/${person.slug}/`)}
+            >
+              <span class="leader-tile__mono" aria-hidden="true">{initials(person.name)}</span>
+              <span class="leader-tile__text">
+                <span class="leader-tile__name">{person.name}</span>
+                <span class="leader-tile__role">{person.role}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="leaders__all"><a class="link" href={href('leadership/')}>Meet the leadership</a></p>
+    </div>
+  </section>
+
+  <!-- 7 · Say hello -->
+  <section class="hello on-dark section" aria-labelledby="hello-title">
+    <div class="hero__arc hello__arc" aria-hidden="true"></div>
+    <div class="wrap hello__grid">
+      <div class="hello__say">
+        <h2 id="hello-title">We would love to hear from you.</h2>
+        <div class="action-row hello__actions">
+          <a class="btn btn--primary" href={href('contact/')}>Say hello</a>
+          <a class="link" href={site.whatsappNumber} rel="noopener">WhatsApp +60 18-929 2150</a>
+        </div>
+      </div>
+      <div class="hello__news">
+        <h3>News</h3>
+        <p>Keeping in step with the church.</p>
+        <div class="hello__news-links">
+          <a class="link" href={href('news/')}>News</a>
+          <a class="link" href={site.facebook} rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* 1 · Hero */
+  .hero {
+    position: relative;
+    overflow: clip;
+    background: var(--color-forest-900);
+    padding-block: var(--pad-hero) var(--pad-hero-bottom);
+  }
+
+  .hero__arc {
+    position: absolute;
+    top: -18rem;
+    right: -16rem;
+    width: 46rem;
+    height: 46rem;
+    border: var(--border-2) solid var(--color-teal);
+    border-radius: 50%;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .hero__arc::after {
+    content: '';
+    position: absolute;
+    inset: 5rem;
+    border: var(--border-2) solid var(--color-sun);
+    border-radius: 50%;
+    opacity: 0.55;
+  }
+
+  .hero__grid {
+    position: relative;
+    z-index: var(--z-base);
+    display: grid;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+  }
+
+  .hero h1 {
+    max-width: 13ch;
+    color: var(--color-paper);
+  }
+
+  .hero__lede {
+    margin: 0;
+    max-width: 28ch;
+    font-size: var(--text-lede);
+    line-height: 1.45;
+    color: var(--color-paper);
+  }
+
+  .hero__actions {
+    margin-top: var(--space-2);
+  }
+
+  .hero__stage {
+    position: relative;
+    width: 100%;
+    max-width: 34rem;
+    margin: 0;
+    justify-self: center;
+  }
+
+  .threshold {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--color-forest-800);
+    border: var(--border-2) solid var(--color-paper);
+    box-shadow: 12px 12px 0 0 var(--color-teal);
+    overflow: clip;
+  }
+
+  .threshold::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--color-hero-shade), transparent 42%);
+    pointer-events: none;
+  }
+
+  .threshold :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(0.9) contrast(1.04);
+  }
+
+  .hero__plate {
+    position: relative;
+    z-index: var(--z-base);
+    display: grid;
+    justify-items: start;
+    gap: var(--space-1);
+    width: fit-content;
+    max-width: 92%;
+    margin-top: calc(-1 * var(--space-16));
+    margin-left: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-sun);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-plate);
+  }
+
+  .hero__plate-day {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .hero__plate-time {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.45rem + 1.1vw, 2.375rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .hero__plate-place {
+    margin-top: var(--space-1);
+    font-size: var(--text-label);
+    line-height: 1.35;
+  }
+
+  @media (min-width: 640px) {
+    .hero__plate {
+      padding: var(--space-5) var(--space-6);
+      margin-left: var(--space-6);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(2rem, 1rem + 4vw, 5rem);
+      min-height: calc(100svh - var(--header-height) - var(--pad-hero) - var(--pad-hero-bottom));
+    }
+
+    .hero__stage {
+      justify-self: end;
+      padding-bottom: var(--space-6);
+    }
+
+    .hero__plate {
+      position: absolute;
+      left: calc(-1 * var(--space-10));
+      bottom: 0;
+      margin: 0;
+      max-width: none;
+    }
+  }
+
+  /* 2 · DNA */
+  .dna__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+    margin-bottom: var(--space-10);
+  }
+
+  .dna__list {
+    border-top: var(--border-2) solid var(--color-ink);
+  }
+
+  .dna__row {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-8);
+    border-bottom: var(--border-1) solid var(--color-hairline-light);
+  }
+
+  .dna__title {
+    font-size: clamp(1.75rem, 1.24rem + 2.1vw, 3rem);
+    line-height: 1.05;
+  }
+
+  .dna__text {
+    margin: 0;
+    max-width: 40ch;
+    font-size: var(--text-lede);
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  @media (min-width: 900px) {
+    .dna__row {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-12);
+      align-items: start;
+      padding-block: var(--space-10);
+    }
+
+    .dna__text {
+      justify-self: end;
+    }
+  }
+
+  /* 3 · Story */
+  .story {
+    background: var(--color-forest-950);
+    overflow: clip;
+  }
+
+  .story__head {
+    display: grid;
+    gap: var(--space-5);
+    margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  }
+
+  .story__intro p {
+    margin: 0 0 var(--space-5);
+    max-width: 40ch;
+    font-size: var(--text-subtitle);
+    line-height: 1.5;
+    color: var(--color-paper);
+  }
+
+  .story__panels {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .story__panel a {
+    display: flex;
+    align-items: center;
+    min-height: 5.5rem;
+    padding: var(--space-4) var(--space-6);
+    text-decoration: none;
+    border-radius: var(--radius-0);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .story__panel a:hover {
+    transform: translateX(-6px);
+  }
+
+  .story__word {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 1.3rem + 3.2vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .story__panel:nth-child(1) a {
+    background: var(--color-logo);
+    color: var(--color-paper);
+  }
+
+  .story__panel:nth-child(2) a {
+    background: var(--color-ink);
+    color: var(--color-sun-soft);
+    outline: var(--border-1) solid var(--color-hairline-dark);
+    outline-offset: -1px;
+  }
+
+  .story__panel:nth-child(3) a {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  .story__panel:nth-child(4) a {
+    background: var(--color-teal-bright);
+    color: var(--color-ink);
+  }
+
+  .story__panel:nth-child(5) a {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 900px) {
+    .story__head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-16);
+      align-items: end;
+    }
+
+    .story__panels {
+      gap: var(--space-4);
+    }
+
+    .story__panel:nth-child(1) a {
+      min-height: 6rem;
+    }
+
+    .story__panel:nth-child(2) a {
+      margin-left: 5%;
+      min-height: 6.25rem;
+    }
+
+    .story__panel:nth-child(3) a {
+      margin-left: 10%;
+      min-height: 6.5rem;
+    }
+
+    .story__panel:nth-child(4) a {
+      margin-left: 15%;
+      min-height: 7rem;
+    }
+
+    .story__panel:nth-child(5) a {
+      margin-left: 20%;
+      min-height: 8rem;
+    }
+  }
+
+  /* 4 · Sermons */
+  .sermons__grid {
+    display: grid;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .sleeve {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-8);
+    aspect-ratio: 1;
+    padding: var(--pad-card);
+    overflow: clip;
+    background: var(--color-forest-900);
+    color: var(--color-paper);
+    border: var(--border-2) solid var(--color-ink);
+    box-shadow: 12px 12px 0 0 var(--color-sun);
+  }
+
+  .sleeve__arc {
+    position: absolute;
+    right: -22%;
+    bottom: -30%;
+    width: 78%;
+    aspect-ratio: 1;
+    border: var(--border-2) solid var(--color-teal);
+    border-radius: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .sleeve__top {
+    position: relative;
+    z-index: var(--z-base);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .sleeve__top time {
+    color: var(--color-sun);
+  }
+
+  .sleeve__series {
+    color: var(--color-teal-bright);
+    text-align: right;
+  }
+
+  .sleeve__body {
+    position: relative;
+    z-index: var(--z-base);
+    margin-top: auto;
+  }
+
+  .sleeve__title {
+    margin: 0;
+    font-size: clamp(1.625rem, 0.8rem + 2.4vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  .sleeve__title a {
+    text-decoration: none;
+  }
+
+  .sleeve__title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.16em;
+  }
+
+  .sleeve__meta {
+    display: grid;
+    gap: var(--space-1);
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-small);
+    line-height: 1.35;
+    color: var(--color-paper);
+  }
+
+  .sleeve__scripture {
+    color: var(--color-sun-soft);
+  }
+
+  .sleeve__actions {
+    position: relative;
+    z-index: var(--z-base);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .sleeve__listen,
+  .sleeve__page {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-paper);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .sleeve__listen {
+    padding-inline: var(--space-4);
+    background: var(--color-sun);
+    color: var(--color-ink);
+    text-decoration: none;
+    border-radius: var(--radius-1);
+    transition: background-color var(--dur-1) linear;
+  }
+
+  .sleeve__listen:hover {
+    background: var(--color-sun-soft);
+  }
+
+  .sleeve__page:hover {
+    color: var(--color-sun);
+  }
+
+  .sermons__head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  }
+
+  .sermons__head h2 {
+    max-width: 12ch;
+  }
+
+  .sermons__lede {
+    margin: 0;
+    max-width: 34ch;
+    font-size: var(--text-lede);
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  .sermons__copy {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  .sermons__list {
+    border-top: var(--border-2) solid var(--color-ink);
+  }
+
+  .sermons__list li {
+    border-bottom: var(--border-1) solid var(--color-hairline-light);
+  }
+
+  .sermons__list a {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    text-decoration: none;
+  }
+
+  .sermons__date {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-muted-light);
+  }
+
+  .sermons__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .sermons__list a:hover .sermons__name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .sermons__by {
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--color-ink-soft);
+  }
+
+  .sermons__all,
+  .leaders__all {
+    margin: var(--space-2) 0 0;
+  }
+
+  @media (min-width: 640px) {
+    .sermons__list a {
+      grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: var(--space-4);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .sermons__head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-12);
+      align-items: end;
+    }
+
+    .sermons__lede {
+      justify-self: end;
+    }
+
+    .sermons__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(2.5rem, 1rem + 4vw, 5.5rem);
+    }
+  }
+
+  /* 5 · Gather */
+  .gather {
+    background: var(--color-forest-900);
+    overflow: clip;
+  }
+
+  .gather__title {
+    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  }
+
+  .gather__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .plate {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--pad-plate);
+    border-radius: var(--radius-0);
+  }
+
+  .plate--sun {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  .plate--paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .plate__when {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .plate__time {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 1.5rem + 4.2vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .plate__time--small {
+    font-size: clamp(1.5rem, 1.05rem + 1.9vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .plate__title {
+    margin-top: var(--space-2);
+    font-size: var(--text-title);
+  }
+
+  .plate__text {
+    margin: 0;
+    max-width: 38ch;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .plate__link {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    color: var(--color-ink);
+  }
+
+  .plate--sun .plate__link:hover,
+  .plate--paper .plate__link:hover {
+    color: var(--color-teal-ink);
+  }
+
+  .gather__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+    padding: var(--space-6);
+    border: var(--border-1) solid var(--color-hairline-dark);
+    color: var(--color-paper);
+  }
+
+  .gather__note h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .gather__note p {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-small);
+    color: var(--color-muted-dark);
+  }
+
+  .gather__note .link:hover {
+    color: var(--color-sun);
+  }
+
+  @media (min-width: 1000px) {
+    .gather__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .plate--sun {
+      min-height: 28rem;
+    }
+
+    .plate--paper {
+      min-height: 24rem;
+    }
+
+    .gather__note {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* 6 · Leadership */
+  .leaders__head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  }
+
+  .leaders__note {
+    margin: 0;
+    max-width: 30ch;
+    font-size: var(--text-subtitle);
+    line-height: 1.45;
+    color: var(--color-ink-soft);
+  }
+
+  .leaders__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+
+  .leaders__item--feature {
+    grid-column: 1 / -1;
+  }
+
+  .leader-tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-4);
+    text-decoration: none;
+    color: var(--color-ink);
+    background: transparent;
+    border: var(--border-1) solid var(--color-hairline-light);
+    transition: background-color var(--dur-1) linear;
+  }
+
+  .leader-tile:hover {
+    background: var(--color-paper);
+  }
+
+  .leader-tile--feature {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+    background: var(--color-sun);
+    border-color: var(--color-sun);
+  }
+
+  .leader-tile--feature:hover {
+    background: var(--color-sun-soft);
+  }
+
+  .leader-tile__mono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    background: var(--color-forest-900);
+    color: var(--color-paper);
+  }
+
+  .leader-tile--deacon .leader-tile__mono {
+    background: var(--color-teal-deep);
+    color: var(--color-paper);
+  }
+
+  .leader-tile--feature .leader-tile__mono {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 1.375rem;
+    color: var(--color-sun);
+  }
+
+  .leader-tile__text {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .leader-tile__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .leader-tile__role {
+    font-size: var(--text-label);
+    line-height: 1.3;
+    color: var(--color-ink-soft);
+  }
+
+  .leader-tile--feature .leader-tile__name {
+    font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+    font-weight: 700;
+  }
+
+  .leader-tile--feature .leader-tile__role {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .leaders__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .leader-tile {
+      padding: var(--space-5);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .leaders__head {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-12);
+      align-items: end;
+    }
+
+    .leaders__note {
+      justify-self: end;
+    }
+
+    .leaders__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .leaders__item--feature {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .leader-tile--feature {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: var(--pad-card);
+    }
+
+    .leader-tile--feature .leader-tile__mono {
+      width: 6rem;
+      height: 6rem;
+      font-size: 1.875rem;
+    }
+
+    .leader-tile--feature .leader-tile__name {
+      font-size: clamp(2rem, 1.3rem + 1.6vw, 2.75rem);
+      line-height: 1.04;
+    }
+  }
+
+  /* 7 · Say hello */
+  .hello {
+    position: relative;
+    overflow: clip;
+    background: var(--color-forest-950);
+  }
+
+  .hello__arc {
+    top: auto;
+    bottom: -24rem;
+    right: -12rem;
+    opacity: 0.35;
+  }
+
+  .hello__grid {
+    position: relative;
+    z-index: var(--z-base);
+    display: grid;
+    gap: var(--space-10);
+    align-items: end;
+  }
+
+  .hello h2 {
+    max-width: 14ch;
+  }
+
+  .hello__actions {
+    margin-top: var(--space-8);
+  }
+
+  .hello__news {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding-top: var(--space-6);
+    border-top: var(--border-1) solid var(--color-hairline-dark);
+  }
+
+  .hello__news h3 {
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hello__news p {
+    margin: 0;
+    font-size: var(--text-lede);
+    line-height: 1.45;
+    color: var(--color-paper);
+  }
+
+  .hello__news-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 1000px) {
+    .hello__grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: var(--space-16);
+    }
+  }
+</style>

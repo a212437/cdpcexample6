@@ -223,7 +223,7 @@ for (const [pathSlug, role] of leaderOrder) {
 const events = [
   {
     slug: 'sunday-worship', title: 'Sunday worship', kind: 'Weekly gathering', schedule: 'Sundays', time: '9:00 AM',
-    description: 'We gather for fellowship on Sundays at 9:00 AM. We spend time worshiping God through songs and prayer, and we listen to our pastors and teachers speak words of hope from God’s Word.',
+    description: 'We gather for fellowship on Sundays at 9:00 AM. We spend time worshipping God through songs and prayer, and we listen to our pastors and teachers speak words of hope from God’s Word.',
     location: 'Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya, 47170 Puchong, Selangor',
     source: SOURCE + '/when-we-gather', calendarUrl: 'https://calendar.google.com/calendar/embed?src=27q4ebbj1l9tejf04k199be12o%40group.calendar.google.com&ctz=Asia%2FSingapore',
     recurrence: { type: 'weekly', weekday: 0, time: '09:00' },
@@ -320,7 +320,7 @@ const pages = {
       { title: 'Renewal', text: 'The death and resurrection of Jesus Christ ushers in a new creation. Those who put their faith in Him experience a transformation of their hearts and lives through the supernatural work of the Holy Spirit. We are gathered into a community to worship God and to spread the good news of Christ’s redemption through our words and our actions. God uses us, His people, not only as recipients of renewal but also as agents of renewal. God has not abandoned His good creation but in Christ and through Christ is renewing all aspects of creation that were corrupted by the fall.' },
       { title: 'Consummation', text: 'One day, Jesus will return as king and judge of the universe and will bring the renewal of our world to perfection. Those who have trusted in Him will then enjoy eternal life and fellowship with Him forever.' },
     ],
-    bible: 'Our beliefs are determined by the Bible, a collection of 66 books which we recognize as the true and inerrant words of God.',
+    bible: 'Our beliefs are determined by the Bible, a collection of 66 books which we recognise as the true and inerrant words of God.',
     summaries: 'The Apostles’ Creed and the Westminster Catechisms are faithful summaries of what we believe.',
     westminsterUrl: 'https://westminsterstandards.org/',
     creedTitle: 'The Apostles’ Creed',
@@ -336,7 +336,7 @@ const pages = {
     lead: 'Worship that centres on Christ, celebrates who God is as revealed through Christ.',
     gatherIntro: 'We gather to:',
     gather: [
-      { title: 'Worship God', text: 'We spend time worshiping God through songs and prayer.' },
+      { title: 'Worship God', text: 'We spend time worshipping God through songs and prayer.' },
       { title: 'Hear God’s Word', text: 'We listen to our pastors and teachers speak words of hope from God’s Word.' },
       { title: 'Respond in obedience', text: '' },
       { title: 'Fellowship with one another', text: 'We gather for fellowship on Sundays at 9:00 AM.' },
@@ -345,7 +345,7 @@ const pages = {
     community: [
       { title: 'We worship together', text: 'Our church represents an international mix of cultures, generations, and mother tongues. We seek to celebrate our diversity whilst finding our common ground in Christ. Our principle of worship is based on the Gospel story and our communal relationship with Jesus Christ.' },
       { title: 'We learn together', text: 'God has blessed our church with individuals who are gifted in communicating God’s word. Alongside pastors and teachers, we seek to learn and grow as a church body. Our intergenerational ‘learning style’ is an eclectic mix of formal teaching, small group discussions, informal fellowship, and plenty of makan!' },
-      { title: 'We find healing together', text: 'CDPC Puchong is part of the world-wide and historical church of Christ: we are broken people who have found hope in salvation through Jesus, God’s son. In daily life at home, in the marketplace, & in community fellowship, we seek to remind one another of God’s grace for us – His adopted children. We believe that God will redeem all things, including this broken world.' },
+      { title: 'We find healing together', text: 'CDPC Puchong is part of the world-wide and historical church of Christ: we are broken people who have found hope in salvation through Jesus, God’s son. In daily life at home, in the marketplace, & in community fellowship, we seek to remind one another of God’s grace for us, His adopted children. We believe that God will redeem all things, including this broken world.' },
     ],
   },
   'childrens-library.json': {
@@ -368,9 +368,10 @@ const pages = {
   'contact.json': {
     source: SOURCE + '/where-we-gather', lead: 'We would love to hear from you.',
     methods: [
-      { label: 'WhatsApp the church', value: 'Send a message', url: 'https://wa.me/message/G6JYSQCRF6H7K1', note: 'Use the church’s WhatsApp link from the home page.' },
-      { label: 'WhatsApp +60 18-929 2150', value: '+60 18-929 2150', url: 'https://wa.me/60189292150', note: 'The contact number linked on the Where we gather page.' },
-      { label: 'Facebook', value: 'CDPC Puchong', url: 'https://www.facebook.com/CDPCpuchong/', note: 'From our Facebook.' },
+      { label: 'WhatsApp', value: 'Message the church', url: 'https://wa.me/message/G6JYSQCRF6H7K1', kind: 'whatsapp' },
+      { label: 'WhatsApp', value: '+60 18-929 2150', url: 'https://wa.me/60189292150', kind: 'whatsapp' },
+      { label: 'Facebook', value: 'CDPC Puchong', url: 'https://www.facebook.com/CDPCpuchong/', kind: 'facebook' },
+      { label: 'Facebook', value: 'Children’s Library', url: 'https://www.facebook.com/Childrenlibrary/', kind: 'facebook' },
     ],
   },
 };

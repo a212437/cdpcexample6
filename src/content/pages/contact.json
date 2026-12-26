@@ -3,22 +3,28 @@
   "lead": "We would love to hear from you.",
   "methods": [
     {
-      "label": "WhatsApp the church",
-      "value": "Send a message",
+      "label": "WhatsApp",
+      "value": "Message the church",
       "url": "https://wa.me/message/G6JYSQCRF6H7K1",
-      "note": "Use the church’s WhatsApp link from the home page."
+      "kind": "whatsapp"
     },
     {
-      "label": "WhatsApp +60 18-929 2150",
+      "label": "WhatsApp",
       "value": "+60 18-929 2150",
       "url": "https://wa.me/60189292150",
-      "note": "The contact number linked on the Where we gather page."
+      "kind": "whatsapp"
     },
     {
       "label": "Facebook",
       "value": "CDPC Puchong",
       "url": "https://www.facebook.com/CDPCpuchong/",
-      "note": "From our Facebook."
+      "kind": "facebook"
+    },
+    {
+      "label": "Facebook",
+      "value": "Children’s Library",
+      "url": "https://www.facebook.com/Childrenlibrary/",
+      "kind": "facebook"
     }
   ]
 }
