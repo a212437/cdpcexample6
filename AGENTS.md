@@ -14,4 +14,4 @@ Read `NOTES.md` first, then `git log --oneline -10`; continue at the first unfin
 - Self-host fonts; no third-party runtime scripts/cookies; width/height on images; `lang="en-MY"`; WCAG 2.2 AA; Lighthouse mobile 95+.
 
 ## Design
-- Direction is locked in `DESIGN.md` during Phase 2; read it before building or changing UI. The logo (raster in `public/brand/`) is the source of palette and shape.
+- Direction locked in `DESIGN.md`: "The D is a door". Sampled logo forest `#47704C` / deep forest `#0A241C`, logo teal `#18A898` / `#27C2AE`, sanctuary amber `#F3B74A`, warm paper `#F7EFE1`. Display: Unbounded. Body/UI: Instrument Sans. Outlier: Newsreader italic for scripture only. Square D-frames + fish-arc road + colour-block typography. No eyebrows, no tracked caps, no middle dots, no em dashes in microcopy. Read `DESIGN.md` before changing UI.
