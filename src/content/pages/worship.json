@@ -1,0 +1,38 @@
+{
+  "source": "https://puchong.cdpc.my/worship",
+  "lead": "Worship that centres on Christ, celebrates who God is as revealed through Christ.",
+  "gatherIntro": "We gather to:",
+  "gather": [
+    {
+      "title": "Worship God",
+      "text": "We spend time worshiping God through songs and prayer."
+    },
+    {
+      "title": "Hear God’s Word",
+      "text": "We listen to our pastors and teachers speak words of hope from God’s Word."
+    },
+    {
+      "title": "Respond in obedience",
+      "text": ""
+    },
+    {
+      "title": "Fellowship with one another",
+      "text": "We gather for fellowship on Sundays at 9:00 AM."
+    }
+  ],
+  "communityTitle": "As a community…",
+  "community": [
+    {
+      "title": "We worship together",
+      "text": "Our church represents an international mix of cultures, generations, and mother tongues. We seek to celebrate our diversity whilst finding our common ground in Christ. Our principle of worship is based on the Gospel story and our communal relationship with Jesus Christ."
+    },
+    {
+      "title": "We learn together",
+      "text": "God has blessed our church with individuals who are gifted in communicating God’s word. Alongside pastors and teachers, we seek to learn and grow as a church body. Our intergenerational ‘learning style’ is an eclectic mix of formal teaching, small group discussions, informal fellowship, and plenty of makan!"
+    },
+    {
+      "title": "We find healing together",
+      "text": "CDPC Puchong is part of the world-wide and historical church of Christ: we are broken people who have found hope in salvation through Jesus, God’s son. In daily life at home, in the marketplace, & in community fellowship, we seek to remind one another of God’s grace for us – His adopted children. We believe that God will redeem all things, including this broken world."
+    }
+  ]
+}

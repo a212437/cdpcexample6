@@ -1,0 +1,24 @@
+{
+  "name": "cdpc-puchong-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website for CDPC Puchong (City Discipleship Presbyterian Church), Bandar Puchong Jaya, Selangor.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist --base-url /cdpcexample6/",
+    "preview": "astro preview",
+    "harvest": "node scripts/crawl.mjs && node scripts/build-content.mjs",
+    "content": "node scripts/build-content.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.0",
+    "@fontsource-variable/unbounded": "^6.0.0",
+    "astro": "^5.18.2",
+    "cheerio": "^1.2.0",
+    "node-ical": "^0.28.0",
+    "pagefind": "^1.6.0",
+    "sharp": "^0.35.6"
+  }
+}

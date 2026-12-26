@@ -1,0 +1,24 @@
+{
+  "source": "https://puchong.cdpc.my/where-we-gather",
+  "lead": "We would love to hear from you.",
+  "methods": [
+    {
+      "label": "WhatsApp the church",
+      "value": "Send a message",
+      "url": "https://wa.me/message/G6JYSQCRF6H7K1",
+      "note": "Use the church’s WhatsApp link from the home page."
+    },
+    {
+      "label": "WhatsApp +60 18-929 2150",
+      "value": "+60 18-929 2150",
+      "url": "https://wa.me/60189292150",
+      "note": "The contact number linked on the Where we gather page."
+    },
+    {
+      "label": "Facebook",
+      "value": "CDPC Puchong",
+      "url": "https://www.facebook.com/CDPCpuchong/",
+      "note": "From our Facebook."
+    }
+  ]
+}

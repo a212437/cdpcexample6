@@ -1,5 +1,8 @@
 node_modules/
 dist/
+.cache/
+.hallmark/
+.taste-skill/
 .astro/
 .screenshots/
 playwright-report/

@@ -1,0 +1,14 @@
+{
+  "slug": "holy-communion",
+  "title": "Holy Communion",
+  "kind": "From the church calendar",
+  "schedule": "First Sunday of the month",
+  "time": "",
+  "description": "Holy Communion is listed on the CDPC Puchong Google Calendar for the first Sunday of each month.",
+  "location": "",
+  "source": "https://calendar.google.com/calendar/embed?src=27q4ebbj1l9tejf04k199be12o%40group.calendar.google.com&ctz=Asia%2FSingapore",
+  "recurrence": {
+    "type": "monthly-first-sunday",
+    "time": ""
+  }
+}

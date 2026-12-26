@@ -1,0 +1,16 @@
+{
+  "slug": "childrens-library",
+  "title": "Children's Library",
+  "kind": "Weekly gathering",
+  "schedule": "Saturdays",
+  "time": "10:00 AM to 12:00 PM",
+  "description": "A great collection of English children’s books with a Story Time session for children and adults to enjoy a good book together.",
+  "location": "",
+  "source": "https://puchong.cdpc.my/childrens-library",
+  "externalUrl": "https://www.facebook.com/Childrenlibrary/",
+  "recurrence": {
+    "type": "weekly",
+    "weekday": 6,
+    "time": "10:00"
+  }
+}

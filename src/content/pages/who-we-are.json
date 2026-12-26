@@ -1,0 +1,62 @@
+{
+  "source": "https://puchong.cdpc.my/who-we-are",
+  "dna": [
+    {
+      "title": "Centred on Christ",
+      "text": "We proclaim that Jesus Christ is the King of the universe and the Saviour of humankind."
+    },
+    {
+      "title": "Centred on Grace",
+      "text": "We proclaim the good news that the way to eternal life does not depend on human effort but on God’s grace."
+    },
+    {
+      "title": "Centred on the Word",
+      "text": "We proclaim that God speaks to us through the Bible and thereby transforms our lives."
+    }
+  ],
+  "statement": "We are a gathering of diverse followers of Jesus, journeying together towards Christ-centred worship, Scripture-based expository preaching and grace-enabled spirituality that overflow in service and witness to the community in Puchong and beyond.",
+  "hope": "With Christian communities worldwide, it is our hope that our lives will be transformed by the grand vision of God and be involved in His redemptive story that runs through the past, present and future.",
+  "affiliation": "CDPC Puchong is a daughter church of City Discipleship Presbyterian Church, and a member of Gereja Presbyterian Malaysia.",
+  "links": [
+    {
+      "label": "City Discipleship Presbyterian Church",
+      "url": "http://cdpc.org.my/"
+    },
+    {
+      "label": "Gereja Presbyterian Malaysia",
+      "url": "http://www.gpm.org.my/"
+    }
+  ],
+  "goals": [
+    {
+      "letter": "S",
+      "title": "Seek and celebrate God",
+      "text": "To glorify God in biblical, reverent, heartfelt and celebratory worship, joining the global church through the ages."
+    },
+    {
+      "letter": "I",
+      "title": "Integrate faith and life",
+      "text": "To bring the impact of the gospel to bear upon all areas of our lives: our relationships, our learning, our work and our rest."
+    },
+    {
+      "letter": "M",
+      "title": "Make disciples across barriers",
+      "text": "To share the good news of Jesus with those who have not heard it, regardless of their race, religion or socioeconomic status, and to teach them all that the Bible says."
+    },
+    {
+      "letter": "P",
+      "title": "Plant churches",
+      "text": "To establish and support new congregations where Christ can be proclaimed and worshipped."
+    },
+    {
+      "letter": "L",
+      "title": "Love the city and families",
+      "text": "To be a loving and intentional presence for our neighbours in the city, seeking to promote human flourishing and healthy families."
+    },
+    {
+      "letter": "E",
+      "title": "Embrace Reformed theology",
+      "text": "To inherit the wisdom of our theological forefathers from centuries past, so that we may guard ourselves better from errors in biblical interpretation and in church life."
+    }
+  ]
+}

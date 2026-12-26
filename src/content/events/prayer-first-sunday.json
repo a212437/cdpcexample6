@@ -1,0 +1,14 @@
+{
+  "slug": "prayer-first-sunday",
+  "title": "Prayer",
+  "kind": "From the church calendar",
+  "schedule": "First Sunday of the month",
+  "time": "8:30 AM",
+  "description": "Prayer is listed on the CDPC Puchong Google Calendar for the first Sunday of each month at 8:30 AM.",
+  "location": "",
+  "source": "https://calendar.google.com/calendar/embed?src=27q4ebbj1l9tejf04k199be12o%40group.calendar.google.com&ctz=Asia%2FSingapore",
+  "recurrence": {
+    "type": "monthly-first-sunday",
+    "time": "08:30"
+  }
+}

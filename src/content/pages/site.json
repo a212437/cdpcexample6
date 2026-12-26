@@ -1,0 +1,23 @@
+{
+  "name": "CDPC Puchong",
+  "legalName": "City Discipleship Presbyterian Church",
+  "shortName": "City Discipleship Presbyterian Church (CDPC) Puchong",
+  "serviceTime": "Sundays, 9:00 AM",
+  "address": {
+    "line1": "Unit B-01, 7th Floor, IOI Boulevard",
+    "line2": "Jalan Kenari 5, Bandar Puchong Jaya",
+    "line3": "47170 Puchong, Selangor, Malaysia",
+    "full": "Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya, 47170 Puchong, Selangor"
+  },
+  "whatsapp": "https://wa.me/message/G6JYSQCRF6H7K1",
+  "whatsappNumber": "https://wa.me/60189292150",
+  "facebook": "https://www.facebook.com/CDPCpuchong/",
+  "libraryUrl": "https://www.childrenslibrary.my/",
+  "libraryFacebook": "https://www.facebook.com/Childrenlibrary/",
+  "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.1811069471673!2d101.61840197363816!3d3.046102096929712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc4b982e7255ef%3A0x6b302d33d52fa443!2sCDPC%20Puchong!5e0!3m2!1sen!2smy!4v1700657988332!5m2!1sen!2smy",
+  "mapPlace": "https://www.google.com/maps/search/?api=1&query=CDPC+Puchong%2C+IOI+Boulevard%2C+Bandar+Puchong+Jaya",
+  "mapDirections": "https://www.google.com/maps/dir/?api=1&destination=CDPC+Puchong%2C+IOI+Boulevard%2C+Bandar+Puchong+Jaya",
+  "waze": "https://waze.com/ul?q=CDPC%20Puchong%20IOI%20Boulevard&navigate=yes",
+  "calendarUrl": "https://calendar.google.com/calendar/embed?src=27q4ebbj1l9tejf04k199be12o%40group.calendar.google.com&ctz=Asia%2FSingapore",
+  "source": "https://puchong.cdpc.my/"
+}
