@@ -1,0 +1,292 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { href, initials } from '@/lib/site';
+import { preacherQuery } from '@/lib/sermons';
+
+const people = (await getCollection('people'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => entry.data);
+
+const pastor = people.find((person) => person.role === 'Pastor');
+const elders = people.filter((person) => person.role === 'Elder');
+const deacons = people.filter((person) => person.role === 'Deacon');
+
+const title = 'Leadership';
+const description =
+  'Meet the pastor, elders and deacons of CDPC Puchong: a pastor, four elders and eight deacons serving the church in Bandar Puchong Jaya.';
+---
+
+<Base title={title} description={description} path="leadership/">
+  <PageHead title="Leadership" lede="Pastor, elders and deacons serving CDPC Puchong." />
+
+  {pastor && (
+    <section class="pastor on-forest section" aria-labelledby="pastor-title">
+      <div class="wrap pastor__grid">
+        <div class="pastor__plate" aria-hidden="true">
+          <span class="pastor__mono">{initials(pastor.name)}</span>
+        </div>
+        <div class="pastor__copy">
+          <p class="pastor__role">{pastor.role}</p>
+          <h2 id="pastor-title" class="pastor__name">{pastor.name}</h2>
+          <div class="action-row">
+            <a class="btn btn--primary" href={href(`leadership/${pastor.pathSlug}/`)}>Meet {pastor.name}</a>
+            <a class="link" href={href(preacherQuery(pastor.name))}>Sermons by {pastor.name}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="group on-paper section" aria-labelledby="elders-title">
+    <div class="wrap">
+      <div class="group__head">
+        <h2 id="elders-title">Elders</h2>
+        <p class="group__note">Shepherding with care.</p>
+      </div>
+      <ul class="group__grid">
+        {elders.map((person) => (
+          <li>
+            <a class="tile tile--elder" href={href(`leadership/${person.pathSlug}/`)}>
+              <span class="tile__mono" aria-hidden="true">{initials(person.name)}</span>
+              <span class="tile__body">
+                <span class="tile__name">{person.name}</span>
+                <span class="tile__role">{person.role}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="group on-paper-deep section" aria-labelledby="deacons-title">
+    <div class="wrap">
+      <div class="group__head">
+        <h2 id="deacons-title">Deacons</h2>
+        <p class="group__note">Serving with love.</p>
+      </div>
+      <ul class="group__grid">
+        {deacons.map((person) => (
+          <li>
+            <a class="tile tile--deacon" href={href(`leadership/${person.pathSlug}/`)}>
+              <span class="tile__mono" aria-hidden="true">{initials(person.name)}</span>
+              <span class="tile__body">
+                <span class="tile__name">{person.name}</span>
+                <span class="tile__role">{person.role}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand secondaryLabel="Sermons" secondaryHref="sermons/" />
+</Base>
+
+<style>
+  /* Pastor feature */
+  .pastor {
+    background: var(--color-forest-900);
+    overflow: clip;
+  }
+
+  .pastor__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .pastor__plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 20rem);
+    aspect-ratio: 1;
+    background: var(--color-sun);
+    color: var(--color-ink);
+    border: var(--border-2) solid var(--color-ink);
+    box-shadow: 12px 12px 0 0 var(--color-teal);
+  }
+
+  .pastor__mono {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.5rem, 2.4rem + 4.5vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .pastor__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  .pastor__role {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-teal-bright);
+  }
+
+  .pastor__name {
+    font-size: clamp(2.5rem, 1.7rem + 3.2vw, 4.5rem);
+    line-height: 1;
+  }
+
+  .pastor__copy .action-row {
+    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 900px) {
+    .pastor__grid {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+    }
+  }
+
+  /* Elders and deacons */
+  .group__head {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  }
+
+  .group__note {
+    margin: 0;
+    font-size: var(--text-subtitle);
+    line-height: 1.45;
+    color: var(--color-ink-soft);
+  }
+
+  .group__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-3);
+    color: var(--color-ink);
+    text-decoration: none;
+    background: transparent;
+    border: var(--border-1) solid var(--color-hairline-light);
+    transition: background-color var(--dur-1) linear, border-color var(--dur-1) linear;
+  }
+
+  .tile:hover {
+    background: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+
+  .on-paper .tile:hover {
+    background: var(--color-paper-deep);
+  }
+
+  .tile__mono {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: clip;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .tile__mono::after {
+    content: '';
+    position: absolute;
+    right: -16%;
+    bottom: -16%;
+    width: 58%;
+    aspect-ratio: 1;
+    border: var(--border-2) solid currentColor;
+    border-radius: 50%;
+    opacity: 0.32;
+  }
+
+  .tile--elder .tile__mono {
+    background: var(--color-forest-900);
+    color: var(--color-paper);
+  }
+
+  .tile--elder .tile__mono::after {
+    color: var(--color-sun);
+    opacity: 0.7;
+  }
+
+  .tile--deacon .tile__mono {
+    background: var(--color-teal-deep);
+    color: var(--color-paper);
+  }
+
+  .tile--deacon .tile__mono::after {
+    color: var(--color-sun-soft);
+    opacity: 0.6;
+  }
+
+  .tile__body {
+    display: grid;
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+
+  .tile__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .tile:hover .tile__name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .tile__role {
+    font-size: var(--text-label);
+    line-height: 1.3;
+    color: var(--color-ink-soft);
+  }
+
+  @media (min-width: 480px) {
+    .tile {
+      padding: var(--space-4);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .group__head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: end;
+      gap: var(--space-12);
+    }
+
+    .group__note {
+      justify-self: end;
+    }
+
+    .group__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+  }
+</style>

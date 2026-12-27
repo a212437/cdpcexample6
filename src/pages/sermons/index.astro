@@ -1,0 +1,489 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { href, formatDate } from '@/lib/site';
+import { bookRank, cleanText } from '@/lib/sermons';
+
+const rows = (await getCollection('sermons'))
+  .map((entry) => entry.data)
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map((sermon) => ({
+    ...sermon,
+    scripture: cleanText(sermon.scripture),
+  }));
+
+const first = rows[rows.length - 1];
+const last = rows[0];
+
+const preachers = Array.from(new Set(rows.map((row) => row.preacher))).sort((a, b) => a.localeCompare(b));
+const series = Array.from(new Set(rows.map((row) => row.series).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+const books = Array.from(new Set(rows.flatMap((row) => row.books))).sort((a, b) => bookRank(a) - bookRank(b) || a.localeCompare(b));
+
+const PAGE_SIZE = 30;
+
+const title = 'Sermons';
+const description = `Browse and filter ${rows.length} sermons from CDPC Puchong by preacher, series or book of the Bible, from ${formatDate(first.date)} to ${formatDate(last.date)}.`;
+---
+
+<Base title={title} description={description} path="sermons/">
+  <PageHead title="Sermons" lede="Teaching for the whole of life." />
+
+  <section class="archive on-paper section" aria-labelledby="archive-title">
+    <div class="wrap">
+      <div class="archive__intro">
+        <h2 id="archive-title" class="archive__title">The archive</h2>
+        <p class="archive__count">{rows.length} sermons, from {formatDate(first.date)} to {formatDate(last.date)}.</p>
+      </div>
+
+      <form class="filters" role="search" aria-label="Filter sermons" data-filters hidden>
+        <div class="filters__grid">
+          <div class="field field--search">
+            <label class="field__label" for="sermon-q">Search titles and scripture</label>
+            <input
+              class="field__control"
+              id="sermon-q"
+              name="q"
+              type="search"
+              placeholder="Title, scripture, preacher"
+              autocomplete="off"
+              spellcheck="false"
+              data-filter-q
+            />
+          </div>
+          <div class="field">
+            <label class="field__label" for="sermon-preacher">Preacher</label>
+            <div class="field__select">
+              <select class="field__control" id="sermon-preacher" name="preacher" data-filter-preacher>
+                <option value="">All preachers</option>
+                {preachers.map((name) => <option value={name}>{name}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sermon-series">Series</label>
+            <div class="field__select">
+              <select class="field__control" id="sermon-series" name="series" data-filter-series>
+                <option value="">All series</option>
+                {series.map((name) => <option value={name}>{name}</option>)}
+                <option value="__none">No series</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sermon-book">Scripture book</label>
+            <div class="field__select">
+              <select class="field__control" id="sermon-book" name="book" data-filter-book>
+                <option value="">All books</option>
+                {books.map((name) => <option value={name}>{name}</option>)}
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="filters__foot">
+          <p class="filters__status" role="status" data-filter-status>Showing {Math.min(PAGE_SIZE, rows.length)} of {rows.length} sermons</p>
+          <button class="btn btn--outline-light filters__clear" type="button" data-filter-clear disabled>Clear filters</button>
+        </div>
+      </form>
+
+      <ol class="archive__list" data-sermon-list>
+        {rows.map((sermon) => (
+          <li
+            class="archive__row"
+            data-sermon
+            data-preacher={sermon.preacher}
+            data-series={sermon.series}
+            data-books={sermon.books.join('|')}
+            data-search={`${sermon.displayTitle} ${sermon.scripture} ${sermon.preacher} ${sermon.series} ${sermon.books.join(' ')}`.toLowerCase()}
+          >
+            <time class="archive__date" datetime={sermon.date}>{formatDate(sermon.date, 'medium')}</time>
+            <h3 class="archive__name">
+              <a href={href(`sermons/${sermon.slug}/`)}>{sermon.displayTitle}</a>
+            </h3>
+            <p class="archive__rowmeta">
+              <span class="archive__by">{sermon.preacher}</span>
+              {sermon.scripture && <span class="archive__scripture scripture">{sermon.scripture}</span>}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <p class="archive__empty" data-filter-empty hidden>
+        No sermons match these filters. Try another preacher, series or book, or clear the filters.
+      </p>
+
+      <div class="archive__more-row">
+        <button class="btn btn--dark archive__more" type="button" data-filter-more hidden>Show more sermons</button>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand secondaryLabel="Where we gather" secondaryHref="where-we-gather/" />
+</Base>
+
+<style>
+  .archive__intro {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  }
+
+  .archive__count {
+    margin: 0;
+    font-size: var(--text-subtitle);
+    line-height: 1.45;
+    color: var(--color-ink-soft);
+  }
+
+  /* Filters */
+  .filters {
+    margin-bottom: var(--space-8);
+    padding: var(--pad-card);
+    background: var(--color-paper-deep);
+    border: var(--border-2) solid var(--color-ink);
+    border-radius: var(--radius-0);
+  }
+
+  .filters[hidden] {
+    display: none;
+  }
+
+  .filters__grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .field__label {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  .field__control {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.3;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: var(--border-2) solid var(--color-ink);
+    border-radius: var(--radius-1);
+    appearance: none;
+  }
+
+  .field__control::placeholder {
+    color: var(--color-muted-light);
+    opacity: 1;
+  }
+
+  .field__control:hover {
+    border-color: var(--color-teal-deep);
+  }
+
+  .field__control:active {
+    background: var(--color-paper-deep);
+  }
+
+  .field__control:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .field__control:focus-visible {
+    outline: var(--border-3) solid var(--color-focus-light);
+    outline-offset: 2px;
+  }
+
+  .field__select {
+    position: relative;
+  }
+
+  .field__select::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: var(--space-4);
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: var(--border-2) solid var(--color-ink);
+    border-bottom: var(--border-2) solid var(--color-ink);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .field__select .field__control {
+    padding-right: var(--space-10);
+    cursor: pointer;
+  }
+
+  .filters__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: var(--border-1) solid var(--color-hairline-light);
+  }
+
+  .filters__status {
+    margin: 0;
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-ink-soft);
+  }
+
+  /* Archive list */
+  .archive__list {
+    border-top: var(--border-2) solid var(--color-ink);
+  }
+
+  .archive__row {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-bottom: var(--border-1) solid var(--color-hairline-light);
+  }
+
+  .archive__row[hidden] {
+    display: none;
+  }
+
+  .archive__date {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-muted-light);
+  }
+
+  .archive__name {
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .archive__name a {
+    text-decoration: none;
+  }
+
+  .archive__name a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .archive__rowmeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--color-ink-soft);
+  }
+
+  .archive__scripture {
+    color: var(--color-teal-ink);
+  }
+
+  @media (min-width: 640px) {
+    .filters__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .field--search {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .filters__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .field--search {
+      grid-column: span 1;
+    }
+
+    .archive__row {
+      grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 15rem);
+      align-items: baseline;
+      gap: var(--space-4);
+    }
+
+    .archive__rowmeta {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-1);
+      text-align: right;
+      justify-self: end;
+    }
+  }
+
+  .archive__empty {
+    margin: var(--space-8) 0 0;
+    padding: var(--pad-card);
+    background: var(--color-paper-deep);
+    border: var(--border-2) solid var(--color-ink);
+    font-size: var(--text-lede);
+    line-height: 1.5;
+  }
+
+  .archive__empty[hidden] {
+    display: none;
+  }
+
+  .archive__more-row {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-8);
+  }
+
+  .archive__more[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const PAGE_SIZE = 30;
+
+  const form = document.querySelector<HTMLFormElement>('form[data-filters]');
+  const list = document.querySelector<HTMLOListElement>('ol[data-sermon-list]');
+
+  if (form && list) {
+    const qInput = form.querySelector<HTMLInputElement>('[data-filter-q]')!;
+    const preacherSel = form.querySelector<HTMLSelectElement>('[data-filter-preacher]')!;
+    const seriesSel = form.querySelector<HTMLSelectElement>('[data-filter-series]')!;
+    const bookSel = form.querySelector<HTMLSelectElement>('[data-filter-book]')!;
+    const clearBtn = form.querySelector<HTMLButtonElement>('[data-filter-clear]')!;
+    const statusEl = form.querySelector<HTMLElement>('[data-filter-status]')!;
+    const moreBtn = document.querySelector<HTMLButtonElement>('[data-filter-more]')!;
+    const emptyEl = document.querySelector<HTMLElement>('[data-filter-empty]')!;
+
+    const rows = Array.from(list.querySelectorAll<HTMLLIElement>('li[data-sermon]')).map((el) => ({
+      el,
+      preacher: el.dataset.preacher || '',
+      series: el.dataset.series || '',
+      books: (el.dataset.books || '').split('|').filter(Boolean),
+      search: (el.dataset.search || '').toLowerCase(),
+    }));
+
+    const total = rows.length;
+    let limit = PAGE_SIZE;
+
+    const setSelect = (select: HTMLSelectElement, value: string | null) => {
+      if (!value) return;
+      if (Array.from(select.options).some((option) => option.value === value)) select.value = value;
+    };
+
+    const initial = new URLSearchParams(window.location.search);
+    if (initial.get('q')) qInput.value = initial.get('q') || '';
+    setSelect(preacherSel, initial.get('preacher'));
+    setSelect(seriesSel, initial.get('series'));
+    setSelect(bookSel, initial.get('book'));
+
+    function syncUrl(qRaw: string, preacher: string, seriesValue: string, book: string) {
+      const params = new URLSearchParams();
+      if (qRaw) params.set('q', qRaw);
+      if (preacher) params.set('preacher', preacher);
+      if (seriesValue) params.set('series', seriesValue);
+      if (book) params.set('book', book);
+      const query = params.toString();
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+    }
+
+    function apply(resetLimit: boolean) {
+      const qRaw = qInput.value.trim();
+      const tokens = qRaw.toLowerCase().split(/\s+/).filter(Boolean);
+      const preacher = preacherSel.value;
+      const seriesValue = seriesSel.value;
+      const book = bookSel.value;
+
+      if (resetLimit) limit = PAGE_SIZE;
+
+      let matched = 0;
+      let shown = 0;
+
+      for (const row of rows) {
+        let ok = true;
+        if (preacher && row.preacher !== preacher) ok = false;
+        if (ok && seriesValue) {
+          if (seriesValue === '__none') {
+            if (row.series) ok = false;
+          } else if (row.series !== seriesValue) {
+            ok = false;
+          }
+        }
+        if (ok && book && !row.books.includes(book)) ok = false;
+        if (ok && tokens.length && !tokens.every((token) => row.search.includes(token))) ok = false;
+
+        if (ok) {
+          matched += 1;
+          if (shown < limit) {
+            row.el.hidden = false;
+            shown += 1;
+          } else {
+            row.el.hidden = true;
+          }
+        } else {
+          row.el.hidden = true;
+        }
+      }
+
+      const active = Boolean(qRaw || preacher || seriesValue || book);
+      clearBtn.disabled = !active;
+      emptyEl.hidden = matched !== 0;
+      moreBtn.hidden = matched <= limit;
+
+      if (matched === 0) {
+        statusEl.textContent = 'No sermons match these filters.';
+      } else {
+        const noun = matched === 1 ? 'sermon' : 'sermons';
+        const scope = active ? ` (filtered from ${total})` : '';
+        statusEl.textContent = `Showing ${Math.min(limit, matched)} of ${matched} ${noun}${scope}`;
+      }
+
+      syncUrl(qRaw, preacher, seriesValue, book);
+    }
+
+    qInput.addEventListener('input', () => apply(true));
+    preacherSel.addEventListener('change', () => apply(true));
+    seriesSel.addEventListener('change', () => apply(true));
+    bookSel.addEventListener('change', () => apply(true));
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      apply(true);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      qInput.value = '';
+      preacherSel.value = '';
+      seriesSel.value = '';
+      bookSel.value = '';
+      apply(true);
+      qInput.focus();
+    });
+
+    moreBtn.addEventListener('click', () => {
+      limit += PAGE_SIZE;
+      apply(false);
+    });
+
+    form.hidden = false;
+    apply(true);
+  }
+</script>

@@ -1,0 +1,98 @@
+---
+import { href } from '@/lib/site';
+
+interface Link {
+  href: string;
+  label: string;
+  title: string;
+}
+
+interface Props {
+  prev: Link | null;
+  next: Link | null;
+  ariaLabel: string;
+}
+
+const { prev, next, ariaLabel } = Astro.props;
+---
+
+<nav class="pager on-paper-deep" aria-label={ariaLabel}>
+  <div class="wrap pager__grid">
+    {prev ? (
+      <a class="pager__link pager__link--prev" href={href(prev.href)}>
+        <span class="pager__dir">{prev.label}</span>
+        <span class="pager__name">{prev.title}</span>
+      </a>
+    ) : (
+      <span class="pager__empty" aria-hidden="true"></span>
+    )}
+    {next ? (
+      <a class="pager__link pager__link--next" href={href(next.href)}>
+        <span class="pager__dir">{next.label}</span>
+        <span class="pager__name">{next.title}</span>
+      </a>
+    ) : (
+      <span class="pager__empty" aria-hidden="true"></span>
+    )}
+  </div>
+</nav>
+
+<style>
+  .pager {
+    border-top: var(--border-1) solid var(--color-hairline-light);
+  }
+
+  .pager__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding-block: var(--space-8);
+  }
+
+  .pager__link {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+    min-height: 3.5rem;
+    padding: var(--space-3) var(--space-4);
+    text-decoration: none;
+    color: var(--color-ink);
+    border: var(--border-1) solid var(--color-hairline-light);
+    transition: background-color var(--dur-1) linear, border-color var(--dur-1) linear;
+  }
+
+  .pager__link:hover {
+    background: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+
+  .pager__link:active {
+    background: var(--color-paper-deep);
+  }
+
+  .pager__link--next {
+    text-align: right;
+  }
+
+  .pager__dir {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-ink-soft);
+  }
+
+  .pager__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .pager__link:hover .pager__name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+</style>

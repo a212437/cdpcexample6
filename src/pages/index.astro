@@ -127,6 +127,7 @@ const description =
               {latest.audioUrl && (
                 <a class="sleeve__listen" href={latest.audioUrl} target="_blank" rel="noopener noreferrer">
                   {latestAudioLabel}
+                  <span class="visually-hidden"> (opens in a new tab)</span>
                 </a>
               )}
               <a class="sleeve__page" href={href(`sermons/${latest.slug}/`)}>Sermon page</a>
@@ -206,7 +207,7 @@ const description =
                 `leader-tile--${person.role.toLowerCase()}`,
                 { 'leader-tile--feature': person.role === 'Pastor' },
               ]}
-              href={href(`leadership/${person.slug}/`)}
+              href={href(`leadership/${person.pathSlug}/`)}
             >
               <span class="leader-tile__mono" aria-hidden="true">{initials(person.name)}</span>
               <span class="leader-tile__text">

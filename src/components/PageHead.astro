@@ -1,0 +1,28 @@
+---
+import { href } from '@/lib/site';
+
+interface Props {
+  title: string;
+  lede?: string;
+  back?: { href: string; label: string };
+  compact?: boolean;
+}
+
+const { title, lede, back, compact = false } = Astro.props;
+---
+
+<section class:list={['page-head', { 'page-head--compact': compact }]}>
+  <div class="page-head__arc" aria-hidden="true"></div>
+  <div class="wrap page-head__inner">
+    {back && (
+      <a class="back-link" href={href(back.href)}>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+        </svg>
+        <span>{back.label}</span>
+      </a>
+    )}
+    <h1>{title}</h1>
+    {lede && <p class="page-head__lede">{lede}</p>}
+  </div>
+</section>

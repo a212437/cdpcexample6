@@ -1,14 +1,15 @@
 # NOTES
 
 ## Done
-- P1 Content harvest: 25 pages, 13 leaders, 465 sermons (2017-11-26 to 2026-12-20), 4 events, 2 news links; data in `src/content/` via `scripts/build-content.mjs`. Gaps logged in `CONTENT-QUESTIONS.md`.
-- P2 Art direction: Hallmark custom "The D is a door" locked in `DESIGN.md`; forest/paper/teal/amber, Unbounded + Instrument Sans + Newsreader italic, square D-frames + fish arcs.
-- P3 Build: Astro 5 static scaffold at `/cdpcexample6/`, self-hosted fonts, tokens, Head/Footer/Nav (explore/gather panels + Pagefind search dialog), `Base.astro`, full home page. sloplint --render: 0 FAIL, 2 REFLEX (long sermon title wraps), 1 WARN (93 words).
+- P1 Harvest: 25 pages, 13 leaders, 465 sermons, 4 events, 2 news; `scripts/build-content.mjs` -> `src/content/`. Gaps in `CONTENT-QUESTIONS.md`.
+- P2 Art direction: Hallmark custom "The D is a door" (`DESIGN.md`); forest/paper/teal/amber, Unbounded/Instrument Sans/Newsreader italic, square D-frames + fish arcs.
+- P3 Build: Astro 5 scaffold, self-hosted fonts, Nav (Explore/Gather + Pagefind search) + home; sloplint 0 FAIL.
+- P4 Pages: 10 top-level pages, 13 leader pages, 465 sermon pages, 404, sitemap, robots. QA: `check-site` (20,874 internal links, sitemap 490) and `qa-interact` (search, filters, embeds, mobile menu, 404) clear; sloplint --render 0 FAIL on 15 templates + 8 sermon colourways.
 
 ## Decided
-- Home: hero threshold photo D-frame + amber 9:00 AM plate; DNA ledger; five-panel story chord; latest sermon sleeve; gather time plates; 13 monogram leader tiles; say-hello band.
-- Every page reuses `.wrap`, `.page-head`, square D-frames, plates and arcs. `npm run build` = `astro build && pagefind --site dist`.
-- No push until Phase 6.
+- People detail route uses `pathSlug` (`leadership/pastor-josh-ng/`); sermons detail `sermons/<slug>/`; links via `href()`/`canonical()`; `_blank` links carry `noopener noreferrer` + visually-hidden "(opens in a new tab)".
+- Copy stays verbatim: screen-budget notes (58) are NOTE under `copy: verbatim`; tall panels/plates carry the text instead of cutting it.
+- Click-to-load `FrameEmbed` for map/calendar (nothing third-party loads before click). No push until Phase 6.
 
-## Next — Phase 4
-- Build remaining pages: who-we-are, what-we-believe, leadership + [slug], sermons + [slug], news, contact, worship, events, where-we-gather, childrens-library, privacy, 404, sitemap, robots.
+## Next — Phase 5
+- Lighthouse mobile 95+, axe, `/impeccable critique` + polish, measure 375/768/1280/1920, README + `.github/workflows/deploy.yml`.

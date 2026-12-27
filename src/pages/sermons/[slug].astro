@@ -1,0 +1,380 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Pager from '@/components/Pager.astro';
+import { href, formatDate } from '@/lib/site';
+import { audioLabel, cleanText, colourway, platformLabel, preacherQuery, seriesQuery } from '@/lib/sermons';
+
+export async function getStaticPaths() {
+  const sermons = (await getCollection('sermons'))
+    .map((entry) => entry.data)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+  return sermons.map((sermon, index) => {
+    const newer = sermons[index - 1] ?? null;
+    const older = sermons[index + 1] ?? null;
+    return {
+      params: { slug: sermon.slug },
+      props: {
+        sermon,
+        newer,
+        older,
+        position: index + 1,
+        total: sermons.length,
+      },
+    };
+  });
+}
+
+const { sermon, newer, older, position, total } = Astro.props;
+
+const people = (await getCollection('people')).map((entry) => entry.data);
+const person = people.find((p) => p.name === sermon.preacher) ?? null;
+
+const title = cleanText(sermon.displayTitle);
+const scripture = cleanText(sermon.scripture);
+const dateText = formatDate(sermon.date);
+const hasAudio = sermon.audioPlatform !== 'none' && Boolean(sermon.audioUrl);
+const way = colourway(sermon.series || scripture || 'CDPC Puchong');
+const firstBook = sermon.books[0];
+
+const description = scripture
+  ? `“${title}” is a sermon on ${scripture} by ${sermon.preacher}, preached at CDPC Puchong on ${dateText}.`
+  : `“${title}” is a sermon by ${sermon.preacher}, preached at CDPC Puchong on ${dateText}.`;
+
+const path = `sermons/${sermon.slug}/`;
+const bookHref = firstBook ? `sermons/?book=${encodeURIComponent(firstBook)}` : '';
+---
+
+<Base title={title} description={description} path={path} type="article">
+  <PageHead title={title} back={{ href: 'sermons/', label: 'Sermons' }} compact />
+
+  <section class="sermon on-paper section" aria-labelledby="sleeve-title">
+    <div class="wrap sermon__grid">
+      <article class:list={['sleeve', `sleeve--${way}`]}>
+        <div class="sleeve__arc" aria-hidden="true"></div>
+        <div class="sleeve__top">
+          <time datetime={sermon.date}>{dateText}</time>
+          {sermon.series && <span class="sleeve__series">{sermon.series}</span>}
+        </div>
+        <div class="sleeve__body">
+          <h2 id="sleeve-title" class="sleeve__scripture scripture">
+            {scripture || sermon.series || 'CDPC Puchong'}
+          </h2>
+          <p class="sleeve__by">Preached by {sermon.preacher}</p>
+        </div>
+      </article>
+
+      <div class="sermon__main">
+        <dl class="sermon__meta">
+          <div class="sermon__row">
+            <dt>Preacher</dt>
+            <dd>
+              {person ? (
+                <a class="link" href={href(`leadership/${person.pathSlug}/`)}>{sermon.preacher}</a>
+              ) : (
+                <a class="link" href={href(preacherQuery(sermon.preacher))}>{sermon.preacher}</a>
+              )}
+            </dd>
+          </div>
+          <div class="sermon__row">
+            <dt>Date</dt>
+            <dd><time datetime={sermon.date}>{dateText}</time></dd>
+          </div>
+          {sermon.series && (
+            <div class="sermon__row">
+              <dt>Series</dt>
+              <dd><a class="link" href={href(seriesQuery(sermon.series))}>{sermon.series}</a></dd>
+            </div>
+          )}
+          {scripture && (
+            <div class="sermon__row">
+              <dt>Scripture</dt>
+              <dd>
+                {bookHref ? (
+                  <a class="scripture sermon__ref" href={href(bookHref)}>{scripture}</a>
+                ) : (
+                  <span class="scripture sermon__ref">{scripture}</span>
+                )}
+              </dd>
+            </div>
+          )}
+        </dl>
+
+        <div class="sermon__listen">
+          {hasAudio ? (
+            <>
+              <a class="btn btn--primary" href={sermon.audioUrl} target="_blank" rel="noopener noreferrer">
+                {audioLabel(sermon.audioPlatform)}
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <p class="sermon__note">The recording opens on {platformLabel(sermon.audioPlatform)}.</p>
+            </>
+          ) : (
+            <p class="sermon__note">This sermon has no audio link on the church’s source site.</p>
+          )}
+          <p class="sermon__count">
+            Sermon {position} of {total} in date order.
+            <a class="link" href={href('sermons/')}>Browse the archive</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Pager
+    ariaLabel="More sermons"
+    prev={newer ? { href: `sermons/${newer.slug}/`, label: 'Newer sermon', title: cleanText(newer.displayTitle) } : null}
+    next={older ? { href: `sermons/${older.slug}/`, label: 'Older sermon', title: cleanText(older.displayTitle) } : null}
+  />
+</Base>
+
+<style>
+  .sermon__grid {
+    display: grid;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .sleeve {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-10);
+    width: 100%;
+    max-width: 32rem;
+    aspect-ratio: 1;
+    padding: var(--pad-plate);
+    border: var(--border-2) solid var(--color-ink);
+    border-radius: var(--radius-0);
+    box-shadow: 12px 12px 0 0 var(--color-sun);
+  }
+
+  .sleeve__arc {
+    position: absolute;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    width: 36%;
+    aspect-ratio: 1;
+    border: var(--border-2) solid currentColor;
+    border-radius: 50%;
+    opacity: 0.28;
+    pointer-events: none;
+  }
+
+  .sleeve__arc::after {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border: var(--border-2) solid currentColor;
+    border-radius: 50%;
+    opacity: 0.8;
+  }
+
+  .sleeve__top {
+    position: relative;
+    z-index: var(--z-base);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .sleeve__series {
+    text-align: right;
+  }
+
+  .sleeve__body {
+    position: relative;
+    z-index: var(--z-base);
+    display: grid;
+    gap: var(--space-4);
+    margin-top: auto;
+  }
+
+  .sleeve__scripture {
+    margin: 0;
+    max-width: 16ch;
+    font-family: var(--font-scripture);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.875rem, 1.15rem + 2.8vw, 3.375rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .sleeve__by {
+    margin: 0;
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .sleeve--forest {
+    background: var(--color-forest-900);
+    color: var(--color-paper);
+  }
+
+  .sleeve--forest .sleeve__top time,
+  .sleeve--forest .sleeve__by {
+    color: var(--color-sun);
+  }
+
+  .sleeve--forest .sleeve__series {
+    color: var(--color-teal-bright);
+  }
+
+  .sleeve--teal {
+    background: var(--color-teal-deep);
+    color: var(--color-paper);
+  }
+
+  .sleeve--teal .sleeve__top time,
+  .sleeve--teal .sleeve__by {
+    color: var(--color-sun-soft);
+  }
+
+  .sleeve--sun {
+    background: var(--color-sun);
+    color: var(--color-ink);
+    box-shadow: 12px 12px 0 0 var(--color-teal);
+  }
+
+  .sleeve--sun .sleeve__series {
+    color: var(--color-teal-ink);
+  }
+
+  .sleeve--logo {
+    background: var(--color-logo);
+    color: var(--color-paper);
+  }
+
+  .sleeve--logo .sleeve__top time,
+  .sleeve--logo .sleeve__by {
+    color: var(--color-paper);
+  }
+
+  .sleeve--ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .sleeve--ink .sleeve__top time,
+  .sleeve--ink .sleeve__by {
+    color: var(--color-sun);
+  }
+
+  .sleeve--ink .sleeve__series {
+    color: var(--color-teal-bright);
+  }
+
+  .sleeve--paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .sleeve--paper .sleeve__top time {
+    color: var(--color-muted-light);
+  }
+
+  .sleeve--paper .sleeve__series {
+    color: var(--color-teal-deep);
+  }
+
+  /* Meta and audio */
+  .sermon__main {
+    display: grid;
+    gap: var(--space-8);
+    align-content: start;
+  }
+
+  .sermon__meta {
+    margin: 0;
+    border-top: var(--border-2) solid var(--color-ink);
+  }
+
+  .sermon__row {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-bottom: var(--border-1) solid var(--color-hairline-light);
+  }
+
+  .sermon__row dt {
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-muted-light);
+  }
+
+  .sermon__row dd {
+    margin: 0;
+    font-size: var(--text-subtitle);
+    line-height: 1.4;
+    color: var(--color-ink);
+    overflow-wrap: break-word;
+  }
+
+  .sermon__ref {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    line-height: 1.3;
+    color: var(--color-ink);
+    text-decoration-color: var(--color-teal);
+    text-decoration-thickness: 2px;
+  }
+
+  .sermon__listen {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  .sermon__note {
+    margin: 0;
+    max-width: 42ch;
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  .sermon__count {
+    margin: var(--space-2) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  @media (min-width: 640px) {
+    .sermon__row {
+      grid-template-columns: 8rem minmax(0, 1fr);
+      align-items: baseline;
+      gap: var(--space-4);
+    }
+
+    .sermon__row dt {
+      padding-top: var(--space-1);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .sermon__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+    }
+
+    .sleeve__arc {
+      right: -20%;
+      bottom: -28%;
+      width: 72%;
+    }
+  }
+</style>

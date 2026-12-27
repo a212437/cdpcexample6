@@ -1,0 +1,206 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { href } from '@/lib/site';
+
+const order = ['from-our-facebook', 'childrens-library-facebook'];
+const news = (await getCollection('news'))
+  .map((entry) => entry.data)
+  .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+
+const ways = ['sun', 'forest'];
+const labels = ['CDPC Puchong', 'Children’s Library'];
+
+const title = 'News';
+const description =
+  'Follow CDPC Puchong and the Children’s Library on Facebook for the latest updates, and find gatherings and dates on the church calendar.';
+---
+
+<Base title={title} description={description} path="news/">
+  <PageHead title="News" lede="Keeping in step with the church." />
+
+  <section class="news on-paper section" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="news__head">
+        <h2 id="news-title">Updates on Facebook</h2>
+        <p class="news__note">The latest church updates are posted on Facebook.</p>
+      </div>
+
+      <ul class="news__grid">
+        {news.map((item, index) => (
+          <li class:list={['news-card', `news-card--${ways[index % ways.length]}`, { 'on-forest': ways[index % ways.length] === 'forest' }]}>
+            <div class="news-card__arc" aria-hidden="true"></div>
+            <p class="news-card__source">{labels[index] || item.title}</p>
+            <h3 class="news-card__title">{item.title}</h3>
+            <p class="news-card__summary">{item.summary}</p>
+            <a class="news-card__cta" href={item.url} target="_blank" rel="noopener noreferrer">
+              <span>{item.cta}</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+              </svg>
+              <span class="visually-hidden"> (opens Facebook in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="news__more">
+        <p>Dates and gatherings are listed in Events and on the church calendar.</p>
+        <a class="link" href={href('events/')}>Events and calendar</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand secondaryLabel="Children’s library" secondaryHref="childrens-library/" />
+</Base>
+
+<style>
+  .news__head {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  }
+
+  .news__note {
+    margin: 0;
+    font-size: var(--text-subtitle);
+    line-height: 1.45;
+    color: var(--color-ink-soft);
+  }
+
+  .news__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .news-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    min-height: 21rem;
+    padding: var(--pad-plate);
+    overflow: clip;
+    border-radius: var(--radius-0);
+  }
+
+  .news-card--sun {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  .news-card--forest {
+    background: var(--color-forest-900);
+    color: var(--color-paper);
+    outline: var(--border-1) solid var(--color-hairline-dark);
+    outline-offset: -1px;
+  }
+
+  .news-card__arc {
+    position: absolute;
+    right: -16%;
+    bottom: -30%;
+    width: 62%;
+    aspect-ratio: 1;
+    border: var(--border-2) solid currentColor;
+    border-radius: 50%;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  .news-card__source,
+  .news-card__title,
+  .news-card__summary,
+  .news-card__cta {
+    position: relative;
+    z-index: var(--z-base);
+  }
+
+  .news-card__source {
+    margin: 0;
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .news-card--sun .news-card__source {
+    color: var(--color-ink);
+  }
+
+  .news-card--forest .news-card__source {
+    color: var(--color-teal-bright);
+  }
+
+  .news-card__title {
+    font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .news-card__summary {
+    margin: 0;
+    max-width: 38ch;
+    font-size: var(--text-lede);
+    line-height: 1.5;
+  }
+
+  .news-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    margin-top: auto;
+    padding-top: var(--space-2);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    color: inherit;
+  }
+
+  .news-card__cta svg {
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+
+  .news-card__cta:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .news-card--forest .news-card__cta:hover {
+    color: var(--color-sun);
+  }
+
+  .news__more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-8);
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: var(--border-2) solid var(--color-ink);
+  }
+
+  .news__more p {
+    margin: 0;
+    max-width: 48ch;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  @media (min-width: 860px) {
+    .news__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .news-card {
+      min-height: 24rem;
+    }
+  }
+</style>

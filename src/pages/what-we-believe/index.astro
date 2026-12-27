@@ -1,0 +1,275 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import belief from '@/content/pages/what-we-believe.json';
+
+const actWays = ['logo', 'ink', 'sun', 'bright', 'paper'];
+
+const title = 'What we believe';
+const description =
+  'The story we live in is the story in the Bible, which is the true, infallible and inerrant Word of God. Read what CDPC Puchong believes about Creation, Fall, Redemption, Renewal and Consummation.';
+---
+
+<Base title={title} description={description} path="what-we-believe/">
+  <PageHead title="What we believe" lede={belief.lead} />
+
+  <section class="story on-paper section" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="story__head">
+        <h2 id="story-title">The story we live in</h2>
+        <p class="story__intro">{belief.storyIntro}</p>
+      </div>
+
+      <ol class="story__list">
+        {belief.story.map((act, index) => (
+          <li class="act" id={act.title.toLowerCase()}>
+            <div class:list={['act__plate', `act__plate--${actWays[index]}`]}>
+              <span class="act__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <h3 class="act__word">{act.title}</h3>
+            </div>
+            <p class="act__text">{act.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="creed-band on-forest section" aria-labelledby="bible-title">
+    <div class="creed-band__arc" aria-hidden="true"></div>
+    <div class="wrap creed-band__grid">
+      <div class="creed-band__intro">
+        <h2 id="bible-title">The Bible</h2>
+        <p class="creed-band__bible">{belief.bible}</p>
+        <p class="creed-band__summaries">{belief.summaries}</p>
+        <a class="btn btn--outline-dark" href={belief.westminsterUrl} target="_blank" rel="noopener noreferrer">
+          Westminster Standards
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+
+      <article class="creed" aria-labelledby="creed-title">
+        <h3 id="creed-title" class="creed__title">{belief.creedTitle}</h3>
+        <div class="creed__body">
+          {belief.creed.map((line) => <p class="creed__line scripture">{line}</p>)}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand secondaryLabel="Who we are" secondaryHref="who-we-are/" />
+</Base>
+
+<style>
+  .story__head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  }
+
+  .story__intro {
+    margin: 0;
+    max-width: 44ch;
+    font-size: var(--text-subtitle);
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  .act {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: clamp(2.25rem, 1.6rem + 2.2vw, 3.75rem);
+    border-top: var(--border-1) solid var(--color-hairline-light);
+  }
+
+  .act:first-child {
+    border-top: var(--border-2) solid var(--color-ink);
+  }
+
+  .act__plate {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-8);
+    min-height: 9.5rem;
+    padding: var(--pad-card);
+    border-radius: var(--radius-0);
+  }
+
+  .act__plate--logo {
+    background: var(--color-logo);
+    color: var(--color-paper);
+  }
+
+  .act__plate--ink {
+    background: var(--color-ink);
+    color: var(--color-sun-soft);
+  }
+
+  .act__plate--sun {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  .act__plate--bright {
+    background: var(--color-teal-bright);
+    color: var(--color-ink);
+  }
+
+  .act__plate--paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    outline: var(--border-2) solid var(--color-ink);
+    outline-offset: -2px;
+  }
+
+  .act__number {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .act__word {
+    font-size: clamp(1.25rem, 8.6cqw, 2.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  .act__text {
+    margin: 0;
+    max-width: 64ch;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+    line-height: 1.68;
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 900px) {
+    .story__head {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-12);
+      align-items: end;
+    }
+
+    .story__intro {
+      justify-self: end;
+    }
+
+    .act {
+      grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+      gap: clamp(2rem, 1rem + 4vw, 5rem);
+      align-items: start;
+    }
+
+    .act:nth-child(even) {
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+    }
+
+    .act:nth-child(even) .act__plate {
+      order: 2;
+    }
+
+    .act:nth-child(even) .act__text {
+      order: 1;
+    }
+
+    .act__plate {
+      min-height: 14rem;
+    }
+
+    .act__text {
+      padding-top: var(--space-2);
+    }
+  }
+
+  /* Bible and creed */
+  .creed-band {
+    position: relative;
+    overflow: clip;
+    background: var(--color-forest-900);
+  }
+
+  .creed-band__arc {
+    position: absolute;
+    left: -18rem;
+    bottom: -24rem;
+    width: 46rem;
+    height: 46rem;
+    border: var(--border-2) solid var(--color-teal);
+    border-radius: 50%;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .creed-band__grid {
+    position: relative;
+    z-index: var(--z-base);
+    display: grid;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .creed-band__intro {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+  }
+
+  .creed-band__bible {
+    margin: 0;
+    max-width: 36ch;
+    font-size: var(--text-lede);
+    line-height: 1.5;
+    color: var(--color-paper);
+  }
+
+  .creed-band__summaries {
+    margin: 0 0 var(--space-2);
+    max-width: 42ch;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-muted-dark);
+  }
+
+  .creed {
+    padding: var(--pad-plate);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: var(--border-2) solid var(--color-ink);
+    box-shadow: 12px 12px 0 0 var(--color-sun);
+  }
+
+  .creed__title {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border-2) solid var(--color-ink);
+    font-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+  }
+
+  .creed__body {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .creed__line {
+    margin: 0;
+    font-size: clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem);
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 1000px) {
+    .creed-band__grid {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(2.5rem, 1rem + 4.5vw, 5.5rem);
+    }
+
+    .creed-band__intro {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-8));
+    }
+  }
+</style>

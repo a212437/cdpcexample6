@@ -1,0 +1,183 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import library from '@/content/pages/childrens-library.json';
+import { href } from '@/lib/site';
+
+const [openDay, ...openRest] = library.schedule.split(', ');
+const openHours = openRest.join(', ');
+
+const title = 'Children’s library';
+const description =
+  'The CDPC Puchong Children’s Library welcomes families on Saturdays, 10:00 AM to 12:00 PM, with Story Time at 10:30 AM and 4000+ English children’s books to enjoy together.';
+---
+
+<Base title={title} description={description} path="childrens-library/">
+  <PageHead title="Children’s library" lede={library.lead} />
+
+  <section class="library on-paper section" aria-labelledby="library-title">
+    <div class="wrap library__grid">
+      <div class="library__plates">
+        <div class="library__plate library__plate--sun">
+          <p class="library__label">{openDay || library.schedule}</p>
+          <p class="library__value library__value--hours">{openHours || library.schedule}</p>
+        </div>
+        <div class="library__plate library__plate--forest">
+          <div class="library__arc" aria-hidden="true"></div>
+          <p class="library__label">Story Time</p>
+          <p class="library__value">{library.storyTime}</p>
+          <p class="library__sub">Saturdays, during library hours</p>
+        </div>
+      </div>
+
+      <div class="library__copy">
+        <h2 id="library-title">Story Time and 4000+ books</h2>
+        <p class="library__detail">{library.detail}</p>
+        <p class="library__follow">{library.follow}</p>
+        <div class="action-row library__actions">
+          <a class="btn btn--dark" href={library.externalUrl} target="_blank" rel="noopener noreferrer">
+            Visit {library.externalLabel}
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a class="link" href={library.facebook} target="_blank" rel="noopener noreferrer">
+            Children’s Library on Facebook
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Gather with us this week."
+    text="Sunday worship at 9:00 AM, and the library on Saturdays."
+    primaryLabel="Events and calendar"
+    primaryHref="events/"
+    secondaryLabel="Where we gather"
+    secondaryHref="where-we-gather/"
+  />
+</Base>
+
+<style>
+  .library__grid {
+    display: grid;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  .library__plates {
+    display: grid;
+    gap: var(--space-5);
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  .library__plate {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--pad-card);
+    overflow: clip;
+    border-radius: var(--radius-0);
+  }
+
+  .library__plate--sun {
+    background: var(--color-sun);
+    color: var(--color-ink);
+    box-shadow: 12px 12px 0 0 var(--color-teal);
+  }
+
+  .library__plate--forest {
+    background: var(--color-forest-900);
+    color: var(--color-paper);
+    border: var(--border-2) solid var(--color-ink);
+  }
+
+  .library__arc {
+    position: absolute;
+    right: -18%;
+    bottom: -44%;
+    width: 62%;
+    aspect-ratio: 1;
+    border: var(--border-2) solid var(--color-teal);
+    border-radius: 50%;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .library__label,
+  .library__value,
+  .library__sub {
+    position: relative;
+    z-index: var(--z-base);
+    margin: 0;
+  }
+
+  .library__label {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .library__plate--forest .library__label {
+    color: var(--color-teal-bright);
+  }
+
+  .library__value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .library__value--hours {
+    font-size: clamp(1.625rem, 1.15rem + 1.9vw, 2.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .library__sub {
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--color-paper);
+  }
+
+  .library__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+  }
+
+  .library__copy h2 {
+    max-width: 15ch;
+  }
+
+  .library__detail {
+    margin: 0;
+    max-width: 48ch;
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--color-ink);
+  }
+
+  .library__follow {
+    margin: 0;
+    max-width: 46ch;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+
+  .library__actions {
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 1000px) {
+    .library__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+    }
+  }
+</style>

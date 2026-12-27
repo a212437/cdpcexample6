@@ -1,0 +1,120 @@
+---
+import { href } from '@/lib/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  title = 'We would love to hear from you.',
+  text,
+  primaryLabel = 'Say hello',
+  primaryHref = 'contact/',
+  secondaryLabel = 'Where we gather',
+  secondaryHref = 'where-we-gather/',
+} = Astro.props;
+
+const isExternal = (target: string) => /^https?:\/\//.test(target);
+const resolve = (target: string) => (isExternal(target) ? target : href(target));
+---
+
+<section class="cta-band on-dark section" aria-labelledby="cta-band-title">
+  <div class="cta-band__arc" aria-hidden="true"></div>
+  <div class="wrap cta-band__grid">
+    <h2 id="cta-band-title">{title}</h2>
+    <div class="cta-band__side">
+      {text && <p class="cta-band__text">{text}</p>}
+      <div class="action-row cta-band__actions">
+        <a
+          class="btn btn--primary"
+          href={resolve(primaryHref)}
+          target={isExternal(primaryHref) ? '_blank' : undefined}
+          rel={isExternal(primaryHref) ? 'noopener noreferrer' : undefined}
+        >
+          {primaryLabel}
+          {isExternal(primaryHref) && <span class="visually-hidden"> (opens in a new tab)</span>}
+        </a>
+        <a
+          class="link"
+          href={resolve(secondaryHref)}
+          target={isExternal(secondaryHref) ? '_blank' : undefined}
+          rel={isExternal(secondaryHref) ? 'noopener noreferrer' : undefined}
+        >
+          {secondaryLabel}
+          {isExternal(secondaryHref) && <span class="visually-hidden"> (opens in a new tab)</span>}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    position: relative;
+    overflow: clip;
+    background: var(--color-forest-950);
+  }
+
+  .cta-band__arc {
+    position: absolute;
+    right: -14rem;
+    bottom: -22rem;
+    width: 40rem;
+    height: 40rem;
+    border: var(--border-2) solid var(--color-teal);
+    border-radius: 50%;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .cta-band__arc::after {
+    content: '';
+    position: absolute;
+    inset: 4.5rem;
+    border: var(--border-2) solid var(--color-sun);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+
+  .cta-band__grid {
+    position: relative;
+    z-index: var(--z-base);
+    display: grid;
+    gap: var(--space-8);
+    align-items: end;
+  }
+
+  .cta-band h2 {
+    max-width: 14ch;
+  }
+
+  .cta-band__side {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+  }
+
+  .cta-band__text {
+    margin: 0;
+    max-width: 38ch;
+    font-size: var(--text-lede);
+    line-height: 1.5;
+    color: var(--color-paper);
+  }
+
+  .cta-band__actions {
+    margin-top: var(--space-1);
+  }
+
+  @media (min-width: 1000px) {
+    .cta-band__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-16);
+    }
+  }
+</style>

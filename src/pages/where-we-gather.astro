@@ -1,0 +1,154 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import FrameEmbed from '@/components/FrameEmbed.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import gather from '@/content/pages/where-we-gather.json';
+
+const title = 'Where we gather';
+const description =
+  'CDPC Puchong gathers on Sundays at 9:00 AM at Unit B-01, 7th Floor, IOI Boulevard, Jalan Kenari 5, Bandar Puchong Jaya, 47170 Puchong, Selangor. Get directions with Google Maps or Waze.';
+---
+
+<Base title={title} description={description} path="where-we-gather/">
+  <PageHead title="Where we gather" lede="IOI Boulevard, Bandar Puchong Jaya." />
+
+  <section class="place on-paper section" aria-labelledby="place-title">
+    <div class="wrap place__grid">
+      <div class="place__info">
+        <div class="place__plate">
+          <p class="place__when">Sundays</p>
+          <p class="place__time">9:00 AM</p>
+          <address class="place__address">
+            {gather.address.line1}<br />
+            {gather.address.line2}<br />
+            {gather.address.line3}
+          </address>
+        </div>
+
+        <h2 id="place-title" class="visually-hidden">Address and directions</h2>
+
+        <div class="action-row place__actions">
+          <a class="btn btn--primary" href={gather.mapDirections} target="_blank" rel="noopener noreferrer">
+            Directions on Google Maps
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a class="btn btn--outline-light" href={gather.waze} target="_blank" rel="noopener noreferrer">
+            Open in Waze
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
+
+        <p class="place__help">
+          Questions about Sunday? <a class="link" href={gather.whatsapp} target="_blank" rel="noopener noreferrer">Message the church on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>.
+        </p>
+      </div>
+
+      <div class="place__map">
+        <FrameEmbed
+          src={gather.mapEmbed}
+          title="Google Map showing CDPC Puchong at IOI Boulevard, Bandar Puchong Jaya"
+          heading="Find us at IOI Boulevard"
+          text="The map loads from Google only when you ask."
+          label="Load the map"
+        />
+        <p class="place__alt">
+          Prefer the map app?
+          <a class="link" href={gather.mapPlace} target="_blank" rel="noopener noreferrer">Open CDPC Puchong in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Gather with us this Sunday."
+    text="Sunday worship begins at 9:00 AM. See what else is on the church calendar."
+    primaryLabel="Events and calendar"
+    primaryHref="events/"
+    secondaryLabel="Worship"
+    secondaryHref="worship/"
+  />
+</Base>
+
+<style>
+  .place__grid {
+    display: grid;
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .place__info {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+  }
+
+  .place__plate {
+    width: 100%;
+    padding: var(--pad-plate);
+    background: var(--color-sun);
+    color: var(--color-ink);
+    border-radius: var(--radius-0);
+    box-shadow: 12px 12px 0 0 var(--color-teal);
+  }
+
+  .place__when {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .place__time {
+    margin: var(--space-2) 0 var(--space-6);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .place__address {
+    padding-top: var(--space-5);
+    border-top: var(--border-2) solid var(--color-ink);
+    font-style: normal;
+    font-size: var(--text-lede);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .place__actions {
+    margin-top: var(--space-2);
+  }
+
+  .place__help,
+  .place__alt {
+    margin: 0;
+    max-width: 42ch;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+
+  .place__help .link,
+  .place__alt .link {
+    color: var(--color-teal-ink);
+  }
+
+  .place__help .link:hover,
+  .place__alt .link:hover {
+    color: var(--color-ink);
+  }
+
+  .place__map {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 1000px) {
+    .place__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+    }
+  }
+</style>

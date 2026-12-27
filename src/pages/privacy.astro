@@ -1,0 +1,120 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { href } from '@/lib/site';
+
+const title = 'Privacy';
+const description =
+  'How the CDPC Puchong website handles your information: no cookies, no analytics, self-hosted fonts, in-browser search, and click-to-load maps and calendar.';
+---
+
+<Base title={title} description={description} path="privacy/">
+  <PageHead title="Privacy" lede="How this website handles your information." />
+
+  <section class="policy on-paper section" aria-labelledby="policy-title">
+    <div class="wrap policy__wrap">
+      <h2 id="policy-title" class="policy__lead">The short version</h2>
+      <div class="policy__body">
+        <p>
+          This website does not collect personal information. It sets no cookies, runs no analytics or
+          advertising, and has no accounts or contact forms.
+        </p>
+
+        <h3>Fonts and site search</h3>
+        <p>
+          The fonts used here are served from this website, not from a font service. Site search runs
+          entirely in your browser using an index downloaded from this website. Your search terms are not
+          sent to the church or to anyone else.
+        </p>
+
+        <h3>Third-party content</h3>
+        <p>
+          The Google Map on the <a href={href('where-we-gather/')}>Where we gather</a> page and the
+          Google Calendar on the <a href={href('events/')}>Events</a> page load only after you press
+          the load button. Once loaded, Google may receive your IP address and set cookies under
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            Google’s privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a
+          >.
+        </p>
+
+        <h3>Links to other services</h3>
+        <p>
+          Links to WhatsApp, Facebook, Spotify, Google Drive, Waze and childrenslibrary.my take you to
+          services run by other companies. Their own privacy policies apply once you leave this website.
+        </p>
+
+        <h3>Contact</h3>
+        <p>
+          If you contact the church through WhatsApp or Facebook, the church will see the messages you send
+          and use them to reply. Those conversations are also governed by the privacy policy of the service
+          you use.
+        </p>
+
+        <p class="policy__updated">Last updated: <time datetime="2026-12-27">27 December 2026</time></p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .policy__wrap {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .policy__lead {
+    margin: 0;
+    max-width: 12ch;
+  }
+
+  .policy__body {
+    max-width: 64ch;
+    font-size: var(--text-body);
+    line-height: 1.68;
+    color: var(--color-ink);
+  }
+
+  .policy__body h3 {
+    margin: var(--space-8) 0 var(--space-3);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .policy__body p {
+    margin: 0 0 1em;
+  }
+
+  .policy__body a {
+    color: var(--color-teal-ink);
+    font-weight: 600;
+  }
+
+  .policy__body a:hover {
+    color: var(--color-ink);
+  }
+
+  .policy__body .policy__updated {
+    margin: var(--space-10) 0 0;
+    padding-top: var(--space-5);
+    border-top: var(--border-1) solid var(--color-hairline-light);
+    font-size: var(--text-small);
+    color: var(--color-ink-soft);
+  }
+
+  @media (min-width: 900px) {
+    .policy__wrap {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+    }
+
+    .policy__lead {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-8));
+    }
+  }
+</style>

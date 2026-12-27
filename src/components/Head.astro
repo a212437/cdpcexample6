@@ -81,6 +81,7 @@ const blocks = [churchLd, ...extraLd];
 <meta property="og:image:alt" content="CDPC Puchong logo" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" href={href('sitemap.xml')} />
 <link rel="preload" href={unboundedFont} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={instrumentFont} as="font" type="font/woff2" crossorigin />
 {blocks.map((block) => <script type="application/ld+json" set:html={jsonLd(block)} />)}

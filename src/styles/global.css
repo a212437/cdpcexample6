@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · theme: custom (by request) · idea: The D is a door · job: gather · hero: threshold split (custom) · nav: forest wayfinding bar with Explore and Gather panels · footer: address mast · posture: full-palette · fonts: Unbounded, Instrument Sans, Newsreader italic for scripture only */
+/* Hallmark · v2.0.0 · theme: custom (by request) · idea: The D is a door · job: gather · hero: threshold split (custom) · nav: forest wayfinding bar with Explore and Gather panels · footer: address mast · posture: full-palette · copy: verbatim · fonts: Unbounded, Instrument Sans, Newsreader italic for scripture only */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, ten page templates risk drifting apart; fix: every page is built from the same wrap, square D-frame, plate and arc grammar */
 
 /* Self-hosted variable fonts (SIL OFL 1.1, licences in src/assets/fonts/licenses/). */
@@ -290,6 +290,7 @@ button {
 
 .on-dark :focus-visible,
 .on-forest :focus-visible,
+.page-head :focus-visible,
 .site-header :focus-visible,
 .site-footer :focus-visible {
   outline-color: var(--color-focus-dark);
@@ -515,6 +516,13 @@ button {
   max-width: 16ch;
 }
 
+.page-head--compact h1 {
+  font-size: clamp(1.75rem, 1.22rem + 2.3vw, 3.25rem);
+  line-height: 1.08;
+  max-width: 26ch;
+  overflow-wrap: anywhere;
+}
+
 .page-head__lede {
   font-size: var(--text-lede);
   line-height: 1.5;
@@ -542,6 +550,36 @@ button {
   border: var(--border-2) solid var(--color-sun);
   border-radius: 50%;
   opacity: 0.75;
+}
+
+/* Visible back link at the top of detail mastheads. */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  min-height: 2.75rem;
+  padding-inline: var(--space-1);
+  margin-left: calc(-1 * var(--space-1));
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-paper);
+  text-decoration: none;
+  border-radius: var(--radius-1);
+}
+
+.back-link svg {
+  flex-shrink: 0;
+  transition: transform var(--dur-1) var(--ease-out);
+}
+
+.back-link:hover {
+  color: var(--color-sun);
+}
+
+.back-link:hover svg {
+  transform: translateX(-3px);
 }
 
 /* Hero load moment: from visible default, never hidden at rest. */

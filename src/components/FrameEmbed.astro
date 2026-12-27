@@ -1,0 +1,133 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  heading: string;
+  text: string;
+  label: string;
+}
+
+const { src, title, heading, text, label } = Astro.props;
+---
+
+<div class="embed" data-embed data-src={src} data-title={title}>
+  <div class="embed__placeholder" data-embed-placeholder>
+    <div class="embed__arc" aria-hidden="true"></div>
+    <p class="embed__heading">{heading}</p>
+    <p class="embed__text">{text}</p>
+    <button class="btn btn--dark" type="button" data-embed-load>{label}</button>
+  </div>
+</div>
+
+<style>
+  .embed {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--color-paper-deep);
+    border: var(--border-2) solid var(--color-ink);
+    border-radius: var(--radius-0);
+    overflow: clip;
+  }
+
+  .embed__placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding: var(--pad-card);
+    overflow: clip;
+  }
+
+  .embed__arc {
+    position: absolute;
+    top: -22%;
+    right: -16%;
+    width: 62%;
+    aspect-ratio: 1;
+    border: var(--border-2) solid var(--color-teal);
+    border-radius: 50%;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .embed__arc::after {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border: var(--border-2) solid var(--color-sun);
+    border-radius: 50%;
+    opacity: 0.8;
+  }
+
+  .embed__heading {
+    position: relative;
+    z-index: var(--z-base);
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.875rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .embed__text {
+    position: relative;
+    z-index: var(--z-base);
+    margin: 0;
+    max-width: 40ch;
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  .embed__placeholder :global(.btn) {
+    position: relative;
+    z-index: var(--z-base);
+    margin-top: var(--space-2);
+  }
+
+  /* The trigger sits on the paper placeholder, so its ring uses the light-surface focus colour. */
+  .embed :global(.btn:focus-visible) {
+    outline-color: var(--color-focus-light);
+  }
+
+  .embed :global(.embed__frame) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (min-width: 640px) {
+    .embed {
+      aspect-ratio: 16 / 11;
+    }
+  }
+</style>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-embed]')) {
+    const trigger = box.querySelector<HTMLButtonElement>('[data-embed-load]');
+    trigger?.addEventListener(
+      'click',
+      () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = box.dataset.src || '';
+        iframe.title = box.dataset.title || '';
+        iframe.loading = 'lazy';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.className = 'embed__frame';
+        box.replaceChildren(iframe);
+        iframe.focus();
+      },
+      { once: true },
+    );
+  }
+</script>

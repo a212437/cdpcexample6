@@ -1,0 +1,181 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Pager from '@/components/Pager.astro';
+import { href, initials } from '@/lib/site';
+import { preacherQuery } from '@/lib/sermons';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+  const people = entries.map((entry) => entry.data);
+  const preachers = new Set(
+    (await getCollection('sermons')).map((sermon) => sermon.data.preacher),
+  );
+
+  return entries.map((entry, index) => ({
+    params: { pathSlug: entry.data.pathSlug },
+    props: {
+      person: entry.data,
+      prev: people[index - 1] ?? null,
+      next: people[index + 1] ?? null,
+      hasSermons: preachers.has(entry.data.name),
+    },
+  }));
+}
+
+const { person, prev, next, hasSermons } = Astro.props;
+const roleKey = person.role.toLowerCase();
+const article = person.role === 'Elder' ? 'an' : 'a';
+const description = `${person.name} is ${article} ${roleKey} at City Discipleship Presbyterian Church (CDPC) Puchong. Read their biography.`;
+const path = `leadership/${person.pathSlug}/`;
+// External links in the source biographies open in a new tab; announce that to screen readers.
+const bioHtml = person.bioHtml.replace(/<\/a>/g, '<span class="visually-hidden"> (opens in a new tab)</span></a>');
+---
+
+<Base title={person.name} description={description} path={path} type="article">
+  <PageHead title={person.name} back={{ href: 'leadership/', label: 'Leadership' }} />
+
+  <section class="person on-paper section" aria-labelledby="about-title">
+    <div class="wrap person__grid">
+      <aside class="person__aside">
+        <div class:list={['person__plate', `person__plate--${roleKey}`]} aria-hidden="true">
+          <span class="person__mono">{initials(person.name)}</span>
+          <span class="person__role">{person.role}</span>
+        </div>
+        <ul class="person__links">
+          {hasSermons && (
+            <li><a class="link" href={href(preacherQuery(person.name))}>Sermons by {person.name}</a></li>
+          )}
+          <li><a class="link" href={href('leadership/')}>Back to leadership</a></li>
+        </ul>
+      </aside>
+
+      <div class="person__main">
+        <h2 id="about-title" class="person__bio-title">About {person.name}</h2>
+        <div class="bio" set:html={bioHtml} />
+      </div>
+    </div>
+  </section>
+
+  {(prev || next) && (
+    <Pager
+      ariaLabel="More leaders"
+      prev={prev ? { href: `leadership/${prev.pathSlug}/`, label: 'Previous', title: prev.name } : null}
+      next={next ? { href: `leadership/${next.pathSlug}/`, label: 'Next', title: next.name } : null}
+    />
+  )}
+
+  <CtaBand secondaryLabel="All leaders" secondaryHref="leadership/" />
+</Base>
+
+<style>
+  .person__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .person__aside {
+    display: grid;
+    gap: var(--space-6);
+    max-width: 22rem;
+  }
+
+  .person__plate {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-6);
+    width: 100%;
+    aspect-ratio: 1;
+    padding: var(--pad-card);
+    border-radius: var(--radius-0);
+  }
+
+  .person__plate--pastor {
+    background: var(--color-sun);
+    color: var(--color-ink);
+    box-shadow: 12px 12px 0 0 var(--color-teal);
+  }
+
+  .person__plate--elder {
+    background: var(--color-forest-900);
+    color: var(--color-paper);
+    box-shadow: 12px 12px 0 0 var(--color-sun);
+  }
+
+  .person__plate--deacon {
+    background: var(--color-teal-deep);
+    color: var(--color-paper);
+    box-shadow: 12px 12px 0 0 var(--color-sun);
+  }
+
+  .person__mono {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.25rem, 2.2rem + 4.4vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .person__role {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .person__plate--elder .person__role {
+    color: var(--color-sun-soft);
+  }
+
+  .person__links {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .person__bio-title {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border-2) solid var(--color-ink);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    letter-spacing: -0.015em;
+  }
+
+  .bio {
+    max-width: 64ch;
+    font-size: var(--text-body);
+    line-height: 1.68;
+    color: var(--color-ink);
+  }
+
+  .bio :global(p) {
+    margin: 0 0 1.15em;
+  }
+
+  .bio :global(a) {
+    color: var(--color-teal-deep);
+    font-weight: 600;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .bio :global(a:hover) {
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 900px) {
+    .person__grid {
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+    }
+
+    .person__aside {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-8));
+    }
+  }
+</style>
