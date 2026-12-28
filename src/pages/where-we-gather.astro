@@ -40,7 +40,7 @@ const description =
         </div>
 
         <p class="place__help">
-          Questions about Sunday? <a class="link" href={gather.whatsapp} target="_blank" rel="noopener noreferrer">Message the church on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>.
+          Questions about Sunday? <a href={gather.whatsapp} target="_blank" rel="noopener noreferrer">Message the church on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>.
         </p>
       </div>
 
@@ -54,7 +54,7 @@ const description =
         />
         <p class="place__alt">
           Prefer the map app?
-          <a class="link" href={gather.mapPlace} target="_blank" rel="noopener noreferrer">Open CDPC Puchong in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a>.
+          <a href={gather.mapPlace} target="_blank" rel="noopener noreferrer">Open CDPC Puchong in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a>.
         </p>
       </div>
     </div>
@@ -130,13 +130,14 @@ const description =
     color: var(--color-ink-soft);
   }
 
-  .place__help .link,
-  .place__alt .link {
+  .place__help a,
+  .place__alt a {
     color: var(--color-teal-ink);
+    font-weight: 600;
   }
 
-  .place__help .link:hover,
-  .place__alt .link:hover {
+  .place__help a:hover,
+  .place__alt a:hover {
     color: var(--color-ink);
   }
 

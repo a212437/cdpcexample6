@@ -473,7 +473,12 @@ const description =
 
   .story__panels {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
+  }
+
+  .story__panel {
+    min-width: 0;
   }
 
   .story__panel a {
@@ -481,7 +486,9 @@ const description =
     align-items: center;
     min-height: 5.5rem;
     padding: var(--space-4) var(--space-6);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.14em;
     border-radius: var(--radius-0);
     transition: transform var(--dur-2) var(--ease-out);
   }
@@ -491,11 +498,22 @@ const description =
   }
 
   .story__word {
+    min-width: 0;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(2rem, 1.3rem + 3.2vw, 4.25rem);
     line-height: 1;
     letter-spacing: -0.04em;
+  }
+
+  @media (max-width: 359px) {
+    .story__panel a {
+      padding: var(--space-4);
+    }
+
+    .story__word {
+      font-size: clamp(1.25rem, 7.2vw, 2rem);
+    }
   }
 
   .story__panel:nth-child(1) a {
@@ -857,7 +875,6 @@ const description =
 
   .plate__link {
     margin-top: auto;
-    padding-top: var(--space-3);
     color: var(--color-ink);
   }
 

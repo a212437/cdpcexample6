@@ -252,8 +252,8 @@ const description = `Browse and filter ${rows.length} sermons from CDPC Puchong 
 
   .archive__row {
     display: grid;
-    gap: var(--space-1);
-    padding-block: var(--space-4);
+    gap: 0;
+    padding-block: 0;
     border-bottom: var(--border-1) solid var(--color-hairline-light);
   }
 
@@ -262,6 +262,7 @@ const description = `Browse and filter ${rows.length} sermons from CDPC Puchong 
   }
 
   .archive__date {
+    padding-top: var(--space-3);
     font-size: var(--text-label);
     font-weight: 600;
     line-height: 1.4;
@@ -275,9 +276,12 @@ const description = `Browse and filter ${rows.length} sermons from CDPC Puchong 
   }
 
   .archive__name a {
+    display: block;
+    padding-block: var(--space-3);
     text-decoration: none;
   }
 
+  .archive__row:hover .archive__name a,
   .archive__name a:hover {
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -290,6 +294,7 @@ const description = `Browse and filter ${rows.length} sermons from CDPC Puchong 
     align-items: baseline;
     gap: var(--space-1) var(--space-4);
     margin: 0;
+    padding-bottom: var(--space-3);
     font-size: var(--text-small);
     line-height: 1.4;
     color: var(--color-ink-soft);
@@ -328,6 +333,8 @@ const description = `Browse and filter ${rows.length} sermons from CDPC Puchong 
       flex-direction: column;
       align-items: flex-end;
       gap: var(--space-1);
+      padding-top: var(--space-3);
+      padding-bottom: 0;
       text-align: right;
       justify-self: end;
     }

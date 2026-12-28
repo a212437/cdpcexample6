@@ -27,5 +27,5 @@ The source site has no leader photographs on its leadership pages (only the site
 
 ## Logo
 
-- `public/brand/cdpc-logo.png` is the logo supplied with the brief (attached image).
+- `public/brand/cdpc-logo.png` is the logo supplied with the brief (attached image). `public/brand/cdpc-logo-432.png` is the same logo resized for the footer.
 - `public/brand/fish-mark.svg` is the fish mark from the church's own site (`https://puchong.cdpc.my/themes/cdpcpuchong/logo.svg`).
