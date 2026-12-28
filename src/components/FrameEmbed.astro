@@ -104,23 +104,6 @@ const { src, title, heading, text, label } = Astro.props;
     border: 0;
   }
 
-  .embed :global(.embed__loading) {
-    position: absolute;
-    inset: 0;
-    z-index: var(--z-base);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: var(--pad-card);
-    background: var(--color-paper-deep);
-    font-size: var(--text-small);
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--color-ink);
-    text-align: center;
-  }
-
   @media (min-width: 640px) {
     .embed {
       aspect-ratio: 16 / 11;
@@ -141,23 +124,7 @@ const { src, title, heading, text, label } = Astro.props;
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = 'no-referrer-when-downgrade';
         iframe.className = 'embed__frame';
-
-        const loading = document.createElement('p');
-        loading.className = 'embed__loading';
-        loading.setAttribute('role', 'status');
-        loading.textContent = `${(trigger.textContent || 'Load').trim().replace(/^Load\b/, 'Loading')}…`;
-
-        box.setAttribute('aria-busy', 'true');
-        iframe.addEventListener(
-          'load',
-          () => {
-            box.removeAttribute('aria-busy');
-            loading.remove();
-          },
-          { once: true },
-        );
-
-        box.replaceChildren(loading, iframe);
+        box.replaceChildren(iframe);
         iframe.focus();
       },
       { once: true },

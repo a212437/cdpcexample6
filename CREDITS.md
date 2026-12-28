@@ -2,7 +2,7 @@
 
 ## Brand and church material
 
-- **CDPC Puchong logo** (`public/brand/cdpc-logo.png`): supplied with the brief (attached image). All rights remain with City Discipleship Presbyterian Church. `public/brand/cdpc-logo-432.png` is a resized copy of the same logo used in the footer so phones and laptops do not download the full-size file.
+- **CDPC Puchong logo** (`public/brand/cdpc-logo.png`): supplied with the brief (attached image). All rights remain with City Discipleship Presbyterian Church.
 - **Fish mark** (`public/brand/fish-mark.svg`): the church's own logo asset from `https://puchong.cdpc.my/themes/cdpcpuchong/logo.svg`. All rights remain with the church.
 - **Congregation photograph** (`src/assets/photos/worship-congregation.jpg`): the church's own photograph from `https://puchong.cdpc.my/themes/cdpcpuchong/img/hero/cong3.jpg`, used for the home page hero. Permission status is tracked in `PHOTO-PERMISSIONS.md`.
 - **Text, sermons, leader biographies and page content**: © City Discipleship Presbyterian Church, Puchong, harvested from `https://puchong.cdpc.my` and combined with the church member's notes supplied with the brief.
@@ -28,7 +28,6 @@ Unless credited above, every visual device on this site (the square "D" frames, 
 - **Sharp** (Apache 2.0) — image processing at build time.
 - **Cheerio** (MIT) and **node-ical** (ISC) — used only in local harvest scripts, never shipped to visitors.
 - **Fontsource** packages — self-hosted font files.
-- **Lighthouse** (Apache 2.0), **axe-core** (MPL 2.0) and **Puppeteer** (Apache 2.0) — local quality checks only (dev dependencies, never shipped to visitors).
 
 ## Source archive
 

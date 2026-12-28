@@ -61,10 +61,10 @@ const year = 2026;
     </div>
     <div class="site-footer__seal">
       <img
-        src={href('brand/cdpc-logo-432.png')}
+        src={href('brand/cdpc-logo.png')}
         alt="CDPC Puchong logo"
-        width="432"
-        height="301"
+        width="724"
+        height="504"
         loading="lazy"
         decoding="async"
       />
@@ -152,15 +152,13 @@ const year = 2026;
   .site-footer__nav ul,
   .site-footer__contact ul {
     display: grid;
-    gap: 0;
+    gap: var(--space-2);
   }
 
   .site-footer__nav a,
   .site-footer__contact a {
-    display: inline-flex;
-    align-items: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
+    display: inline-block;
+    padding-block: var(--space-1);
     font-size: var(--text-small);
     color: var(--color-paper);
     text-decoration: none;
@@ -197,10 +195,6 @@ const year = 2026;
   }
 
   .site-footer__base a {
-    display: inline-flex;
-    align-items: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
     color: var(--color-paper);
   }
 
