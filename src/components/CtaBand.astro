@@ -24,9 +24,17 @@ const resolve = (target: string) => (isExternal(target) ? target : href(target))
 ---
 
 <section class="cta-band on-dark section" aria-labelledby="cta-band-title">
-  <div class="cta-band__arc" aria-hidden="true"></div>
+  <svg class="cta-band__arcs" viewBox="0 0 1200 620" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMax slice">
+    <path d="M-40 520C180 180 620 60 1240 170" stroke="currentColor" stroke-width="7" />
+    <path d="M-60 250C330 420 720 480 1260 360" stroke="currentColor" stroke-width="7" />
+    <path d="M160 600C380 360 760 330 1120 470" stroke="currentColor" stroke-width="7" />
+    <path class="arc-accent" d="M-20 420C300 160 760 120 1220 60" stroke="currentColor" stroke-width="3" />
+  </svg>
   <div class="wrap cta-band__grid">
-    <h2 id="cta-band-title">{title}</h2>
+    <div class="cta-band__title">
+      <span class="dmark" aria-hidden="true">D</span>
+      <h2 id="cta-band-title">{title}</h2>
+    </div>
     <div class="cta-band__side">
       {text && <p class="cta-band__text">{text}</p>}
       <div class="action-row cta-band__actions">
@@ -40,7 +48,7 @@ const resolve = (target: string) => (isExternal(target) ? target : href(target))
           {isExternal(primaryHref) && <span class="visually-hidden"> (opens in a new tab)</span>}
         </a>
         <a
-          class="link"
+          class="link cta-band__link"
           href={resolve(secondaryHref)}
           target={isExternal(secondaryHref) ? '_blank' : undefined}
           rel={isExternal(secondaryHref) ? 'noopener noreferrer' : undefined}
@@ -57,28 +65,24 @@ const resolve = (target: string) => (isExternal(target) ? target : href(target))
   .cta-band {
     position: relative;
     overflow: clip;
-    background: var(--color-forest-950);
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 4px solid var(--teal);
   }
 
-  .cta-band__arc {
+  .cta-band__arcs {
     position: absolute;
-    right: -14rem;
-    bottom: -22rem;
-    width: 40rem;
-    height: 40rem;
-    border: var(--border-2) solid var(--color-teal);
-    border-radius: 50%;
-    opacity: 0.4;
+    right: -12%;
+    bottom: -32%;
+    width: min(62rem, 100vw);
+    height: auto;
+    color: var(--teal);
+    opacity: 0.5;
     pointer-events: none;
   }
 
-  .cta-band__arc::after {
-    content: '';
-    position: absolute;
-    inset: 4.5rem;
-    border: var(--border-2) solid var(--color-sun);
-    border-radius: 50%;
-    opacity: 0.5;
+  .cta-band__arcs .arc-accent {
+    stroke: var(--marigold);
   }
 
   .cta-band__grid {
@@ -89,8 +93,22 @@ const resolve = (target: string) => (isExternal(target) ? target : href(target))
     align-items: end;
   }
 
+  .cta-band__title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(0.85rem, 1.8vw, 1.5rem);
+    align-items: start;
+  }
+
+  .cta-band__title .dmark {
+    width: clamp(2.4rem, 1.7rem + 2.2vw, 4rem);
+    height: clamp(2.4rem, 1.7rem + 2.2vw, 4rem);
+    font-size: clamp(1.55rem, 1.1rem + 1.4vw, 2.6rem);
+    margin-top: 0.05em;
+  }
+
   .cta-band h2 {
-    max-width: 14ch;
+    max-width: 13ch;
   }
 
   .cta-band__side {
@@ -101,10 +119,10 @@ const resolve = (target: string) => (isExternal(target) ? target : href(target))
 
   .cta-band__text {
     margin: 0;
-    max-width: 38ch;
+    max-width: 40ch;
     font-size: var(--text-lede);
     line-height: 1.5;
-    color: var(--color-paper);
+    color: var(--paper);
   }
 
   .cta-band__actions {

@@ -1,4 +1,4 @@
----
+﻿---
 import { href } from '@/lib/site';
 
 interface Props {
@@ -20,7 +20,7 @@ const gather = [
   { label: 'Worship', path: 'worship/', note: 'Christ-centred worship' },
   { label: 'Events', path: 'events/', note: 'Weekly gatherings and the church calendar' },
   { label: 'Where we gather', path: 'where-we-gather/', note: 'IOI Boulevard, Bandar Puchong Jaya' },
-  { label: 'Children’s library', path: 'childrens-library/', note: 'English books and Story Time' },
+  { label: 'Childrenâ€™s library', path: 'childrens-library/', note: 'English books and Story Time' },
 ];
 
 const isCurrent = (match: string) => route === match || route.startsWith(match);
@@ -32,14 +32,16 @@ const sermonsCurrent = isCurrent('/sermons/');
 <header class="site-header on-dark" data-pagefind-ignore>
   <div class="wrap site-header__bar">
     <a class="brand" href={href('')} aria-label="CDPC Puchong, home">
-      <img
-        class="brand__fish"
-        src={href('brand/fish-mark.svg')}
-        alt=""
-        width="86"
-        height="31"
-        decoding="async"
-      />
+      <span class="brand__plate">
+        <img
+          class="brand__logo"
+          src={href('brand/cdpc-logo.png')}
+          alt=""
+          width="724"
+          height="504"
+          decoding="async"
+        />
+      </span>
       <span class="brand__name">CDPC Puchong</span>
     </a>
 
@@ -188,9 +190,9 @@ const sermonsCurrent = isCurrent('/sermons/');
     position: sticky;
     top: 0;
     z-index: var(--z-nav);
-    background: var(--color-forest-950);
-    color: var(--color-paper);
-    border-bottom: var(--border-1) solid var(--color-hairline-dark);
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 3px solid var(--teal);
   }
 
   .site-header__bar {
@@ -207,21 +209,37 @@ const sermonsCurrent = isCurrent('/sermons/');
     gap: var(--space-3);
     min-height: 2.75rem;
     text-decoration: none;
-    color: var(--color-paper);
+    color: var(--paper);
     flex-shrink: 0;
   }
 
-  .brand__fish {
-    width: 3.5rem;
+  .brand__plate {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.42rem;
+    background: var(--paper);
+    line-height: 0;
+    transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+  }
+
+  .brand:hover .brand__plate {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 0 var(--teal);
+  }
+
+  .brand__logo {
+    width: 5.1rem;
     height: auto;
   }
 
   .brand__name {
+    display: none;
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.0625rem;
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-weight: 900;
+    font-size: 1.05rem;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
 
@@ -232,7 +250,7 @@ const sermonsCurrent = isCurrent('/sermons/');
   .nav-desktop__list {
     display: flex;
     align-items: center;
-    gap: var(--space-1);
+    gap: var(--space-2);
   }
 
   .nav-link {
@@ -240,34 +258,40 @@ const sermonsCurrent = isCurrent('/sermons/');
     align-items: center;
     gap: var(--space-2);
     min-height: 2.75rem;
-    padding: var(--space-2) var(--space-3);
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.1;
-    color: var(--color-paper);
+    padding: 0.45rem 0.8rem;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--paper);
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
-    border-radius: var(--radius-1);
-    box-shadow: inset 0 -3px 0 transparent;
-    transition: color var(--dur-1) linear, background-color var(--dur-1) linear, box-shadow var(--dur-1) linear;
+    border: var(--border-2) solid transparent;
+    border-radius: 0;
+    transition: color var(--dur-1) linear, background-color var(--dur-1) linear, border-color var(--dur-1) linear, box-shadow var(--dur-1) linear;
   }
 
   .nav-link:hover {
-    background: var(--color-forest-800);
-    color: var(--color-paper);
+    color: var(--teal);
   }
 
   .nav-link.is-current,
-  .nav-link.is-section {
-    box-shadow: inset 0 -3px 0 var(--color-sun);
-    color: var(--color-sun);
+  .nav-link[aria-current='page'] {
+    background: var(--teal);
+    color: var(--ink);
+    border-color: var(--teal);
   }
 
-  .nav-link[aria-current='page'] {
-    box-shadow: inset 0 -3px 0 var(--color-sun);
-    color: var(--color-sun);
+  .nav-link.is-section {
+    color: var(--marigold);
+    box-shadow: inset 0 -3px 0 0 var(--marigold);
+  }
+
+  .nav-link.is-section:hover {
+    color: var(--paper);
   }
 
   .nav-group {
@@ -297,8 +321,10 @@ const sermonsCurrent = isCurrent('/sermons/');
   }
 
   .nav-group[open] > .nav-group__toggle {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+    box-shadow: none;
   }
 
   .nav-panel {
@@ -308,11 +334,11 @@ const sermonsCurrent = isCurrent('/sermons/');
     transform: translateX(-50%);
     width: min(34rem, calc(100vw - 3rem));
     padding: var(--space-4);
-    background: var(--color-paper);
-    color: var(--color-ink);
-    border: var(--border-2) solid var(--color-ink);
-    border-radius: var(--radius-0);
-    box-shadow: var(--shadow-plate);
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--border-2) solid var(--ink);
+    border-radius: 0;
+    box-shadow: 10px 10px 0 0 var(--teal);
   }
 
   .nav-panel::before {
@@ -341,36 +367,39 @@ const sermonsCurrent = isCurrent('/sermons/');
     display: grid;
     gap: var(--space-1);
     padding: var(--space-3);
-    border-radius: var(--radius-1);
     text-decoration: none;
-    color: var(--color-ink);
-    transition: background-color var(--dur-1) linear;
+    color: var(--ink);
+    border-radius: 0;
+    transition: background-color var(--dur-1) linear, color var(--dur-1) linear;
   }
 
   .nav-panel__link:hover {
-    background: var(--color-paper-deep);
+    background: var(--paper-deep);
   }
 
   .nav-panel__link[aria-current='page'] {
-    background: var(--color-sun);
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: inset 4px 0 0 0 var(--marigold);
   }
 
   .nav-panel__label {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1rem;
-    line-height: 1.2;
+    font-weight: 800;
+    font-size: 0.875rem;
+    line-height: 1.15;
     letter-spacing: -0.01em;
+    text-transform: uppercase;
   }
 
   .nav-panel__note {
     font-size: var(--text-label);
     line-height: 1.4;
-    color: var(--color-ink-soft);
+    color: var(--color-muted-light);
   }
 
   .nav-panel__link[aria-current='page'] .nav-panel__note {
-    color: var(--color-ink);
+    color: var(--paper);
   }
 
   .nav-actions {
@@ -388,20 +417,23 @@ const sermonsCurrent = isCurrent('/sermons/');
     min-height: 2.75rem;
     padding: var(--space-2);
     background: transparent;
-    color: var(--color-paper);
+    color: var(--paper);
     border: var(--border-2) solid var(--color-hairline-dark);
-    border-radius: var(--radius-1);
-    font-family: var(--font-body);
-    font-size: var(--text-label);
-    font-weight: 600;
+    border-radius: 0;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
     line-height: 1;
     cursor: pointer;
-    transition: background-color var(--dur-1) linear, border-color var(--dur-1) linear;
+    transition: background-color var(--dur-1) linear, border-color var(--dur-1) linear, color var(--dur-1) linear;
   }
 
   .nav-search:hover {
-    background: var(--color-forest-800);
-    border-color: var(--color-paper);
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--ink);
   }
 
   .nav-search:active {
@@ -426,13 +458,16 @@ const sermonsCurrent = isCurrent('/sermons/');
     gap: var(--space-2);
     min-height: 2.75rem;
     padding: var(--space-2) var(--space-3);
-    font-family: var(--font-body);
-    font-size: var(--text-label);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     line-height: 1;
-    color: var(--color-forest-950);
-    background: var(--color-paper);
-    border-radius: var(--radius-1);
+    color: var(--ink);
+    background: var(--paper);
+    border: var(--border-2) solid var(--paper);
+    border-radius: 0;
     cursor: pointer;
     list-style: none;
   }
@@ -470,14 +505,15 @@ const sermonsCurrent = isCurrent('/sermons/');
 
   .mobile-nav__panel {
     position: fixed;
-    top: var(--header-height);
+    top: calc(var(--header-height) + 3px);
     left: 0;
     right: 0;
     bottom: 0;
     z-index: var(--z-panel);
     overflow-y: auto;
     padding: var(--space-6) var(--gutter) var(--space-10);
-    background: var(--color-forest-950);
+    background: var(--ink);
+    color: var(--paper);
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
@@ -485,9 +521,12 @@ const sermonsCurrent = isCurrent('/sermons/');
 
   .mobile-nav__head {
     margin: 0 0 var(--space-2);
-    font-size: var(--text-label);
-    font-weight: 600;
-    color: var(--color-teal-bright);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--teal);
   }
 
   .mobile-nav__list {
@@ -502,16 +541,21 @@ const sermonsCurrent = isCurrent('/sermons/');
     padding-block: var(--space-2);
     border-bottom: var(--border-1) solid var(--color-hairline-dark);
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.3125rem;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--color-paper);
+    font-weight: 900;
+    font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--paper);
     text-decoration: none;
   }
 
+  .mobile-nav__list a:hover {
+    color: var(--teal);
+  }
+
   .mobile-nav__list a[aria-current='page'] {
-    color: var(--color-sun);
+    color: var(--marigold);
   }
 
   .mobile-nav__foot {
@@ -522,8 +566,11 @@ const sermonsCurrent = isCurrent('/sermons/');
   }
 
   .mobile-nav__wa {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     font-size: var(--text-small);
-    color: var(--color-paper);
+    color: var(--paper);
   }
 
   /* Search dialog */
@@ -532,11 +579,11 @@ const sermonsCurrent = isCurrent('/sermons/');
     max-height: min(84svh, 46rem);
     margin: auto;
     padding: 0;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    border: var(--border-2) solid var(--color-ink);
-    border-radius: var(--radius-0);
-    box-shadow: var(--shadow-plate);
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--border-3) solid var(--ink);
+    border-radius: 0;
+    box-shadow: 12px 12px 0 0 var(--teal);
     overflow: hidden;
   }
 
@@ -555,31 +602,40 @@ const sermonsCurrent = isCurrent('/sermons/');
     justify-content: space-between;
     gap: var(--space-4);
     padding: var(--space-4) var(--space-5);
-    background: var(--color-forest-950);
-    color: var(--color-paper);
+    background: var(--ink);
+    color: var(--paper);
   }
 
   .search-dialog__heading {
     margin: 0;
+    font-family: var(--font-display);
     font-size: 1.125rem;
-    letter-spacing: -0.01em;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--paper);
   }
 
   .search-dialog__close {
     min-height: 2.75rem;
     padding: var(--space-2) var(--space-4);
     background: transparent;
-    color: var(--color-paper);
-    border: var(--border-2) solid var(--color-paper);
-    border-radius: var(--radius-1);
-    font-size: var(--text-label);
-    font-weight: 600;
+    color: var(--paper);
+    border: var(--border-2) solid var(--paper);
+    border-radius: 0;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     cursor: pointer;
   }
 
   .search-dialog__close:hover {
-    background: var(--color-paper);
-    color: var(--color-forest-950);
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--ink);
   }
 
   .search-dialog__close:focus-visible {
@@ -590,11 +646,11 @@ const sermonsCurrent = isCurrent('/sermons/');
     width: 100%;
     min-height: 3.75rem;
     padding: var(--space-4) var(--space-5);
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--paper);
+    color: var(--ink);
     border: 0;
-    border-bottom: var(--border-2) solid var(--color-ink);
-    border-radius: var(--radius-0);
+    border-bottom: var(--border-2) solid var(--ink);
+    border-radius: 0;
     font-family: var(--font-body);
     font-size: 1.25rem;
     line-height: 1.3;
@@ -632,28 +688,30 @@ const sermonsCurrent = isCurrent('/sermons/');
   .search-results :global(a) {
     display: grid;
     gap: var(--space-1);
-    padding: var(--space-3) var(--space-3);
-    border-radius: var(--radius-1);
+    padding: var(--space-3);
     text-decoration: none;
-    color: var(--color-ink);
+    color: var(--ink);
   }
 
   .search-results :global(a:hover) {
-    background: var(--color-paper-deep);
+    background: var(--paper-deep);
   }
 
   .search-results :global(.search-result__kind) {
-    font-size: var(--text-label);
-    font-weight: 600;
-    color: var(--color-teal-deep);
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
   }
 
   .search-results :global(.search-result__title) {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 800;
     font-size: 1.0625rem;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     overflow-wrap: break-word;
   }
 
@@ -664,8 +722,8 @@ const sermonsCurrent = isCurrent('/sermons/');
   }
 
   .search-results :global(mark) {
-    background: var(--color-sun);
-    color: var(--color-ink);
+    background: var(--marigold);
+    color: var(--ink);
     padding-inline: 2px;
   }
 
@@ -674,20 +732,20 @@ const sermonsCurrent = isCurrent('/sermons/');
       gap: var(--space-2);
     }
 
-    .brand {
-      gap: var(--space-1);
+    .brand__plate {
+      padding: 0.24rem 0.35rem;
     }
 
-    .brand__fish {
-      width: 2.5rem;
-    }
-
-    .brand__name {
-      font-size: 0.875rem;
+    .brand__logo {
+      width: 4.1rem;
     }
 
     .nav-actions {
       gap: var(--space-1);
+    }
+
+    .nav-search {
+      padding: var(--space-2);
     }
 
     .mobile-nav__toggle {
@@ -727,6 +785,10 @@ const sermonsCurrent = isCurrent('/sermons/');
       display: block;
     }
 
+    .nav-desktop__list {
+      gap: var(--space-2);
+    }
+
     .nav-hello {
       display: inline-flex;
     }
@@ -735,12 +797,12 @@ const sermonsCurrent = isCurrent('/sermons/');
       display: none;
     }
 
-    .brand__fish {
-      width: 4rem;
+    .brand__logo {
+      width: 5.9rem;
     }
 
     .brand__name {
-      font-size: 1.1875rem;
+      display: block;
     }
   }
 </style>
@@ -825,7 +887,7 @@ const sermonsCurrent = isCurrent('/sermons/');
     if (path.startsWith('events')) return 'Events';
     if (path.startsWith('worship')) return 'Worship';
     if (path.startsWith('where-we-gather')) return 'Where we gather';
-    if (path.startsWith('childrens-library')) return 'Children’s library';
+    if (path.startsWith('childrens-library')) return 'Childrenâ€™s library';
     if (path.startsWith('news')) return 'News';
     if (path.startsWith('contact')) return 'Contact';
     if (path.startsWith('privacy')) return 'Privacy';
@@ -845,7 +907,7 @@ const sermonsCurrent = isCurrent('/sermons/');
       setStatus('Search sermons, people and pages.');
       return;
     }
-    setStatus('Searching…');
+    setStatus('Searchingâ€¦');
     try {
       const pagefind = await loadPagefind();
       const search = await pagefind.search(trimmed);
@@ -853,10 +915,10 @@ const sermonsCurrent = isCurrent('/sermons/');
       if (seq !== searchSeq) return;
       resultsList.replaceChildren();
       if (!top.length) {
-        setStatus(`No results for “${trimmed}”. Try a book of the Bible, a preacher or a topic.`);
+        setStatus(`No results for â€œ${trimmed}â€. Try a book of the Bible, a preacher or a topic.`);
         return;
       }
-      setStatus(`${top.length} ${top.length === 1 ? 'result' : 'results'} for “${trimmed}”`);
+      setStatus(`${top.length} ${top.length === 1 ? 'result' : 'results'} for â€œ${trimmed}â€`);
       for (const item of top) {
         const li = document.createElement('li');
         const a = document.createElement('a');

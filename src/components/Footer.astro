@@ -82,6 +82,9 @@ const year = 2026;
     position: relative;
     padding-top: var(--pad-mast);
     overflow: clip;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 4px solid var(--teal);
   }
 
   .site-footer__mast {
@@ -95,42 +98,46 @@ const year = 2026;
   .site-footer__wordmark {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2.5rem, 0.8rem + 7.6vw, 7.25rem);
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    color: var(--color-paper);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 0.7rem + 8.4vw, 8rem);
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    color: var(--paper);
   }
 
   .site-footer__legal {
-    margin: var(--space-4) 0 0;
+    margin: var(--space-5) 0 0;
     font-size: var(--text-small);
     color: var(--color-muted-dark);
     max-width: none;
   }
 
   .site-footer__plate {
-    background: var(--color-sun);
-    color: var(--color-ink);
+    background: var(--teal);
+    color: var(--ink);
     padding: var(--space-6);
-    border-radius: var(--radius-0);
+    border-radius: 0;
     max-width: 26rem;
     width: 100%;
+    box-shadow: 10px 10px 0 0 var(--paper);
   }
 
   .site-footer__when {
     margin: 0 0 var(--space-2);
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    font-weight: 900;
+    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.875rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
   }
 
   .site-footer__address {
     font-style: normal;
     font-size: var(--text-small);
     line-height: 1.55;
+    font-weight: 500;
   }
 
   .site-footer__cols {
@@ -141,18 +148,22 @@ const year = 2026;
 
   .site-footer__head {
     margin: 0 0 var(--space-3);
-    font-family: var(--font-body);
-    font-size: var(--text-small);
-    font-weight: 600;
-    letter-spacing: 0;
+    padding-bottom: var(--space-2);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
     line-height: 1.3;
-    color: var(--color-teal-bright);
+    text-transform: uppercase;
+    color: var(--teal);
+    border-bottom: var(--border-2) solid var(--teal);
+    max-width: 8rem;
   }
 
   .site-footer__nav ul,
   .site-footer__contact ul {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
 
   .site-footer__nav a,
@@ -160,14 +171,15 @@ const year = 2026;
     display: inline-block;
     padding-block: var(--space-1);
     font-size: var(--text-small);
-    color: var(--color-paper);
+    color: var(--paper);
     text-decoration: none;
+    border-bottom: 2px solid transparent;
   }
 
   .site-footer__nav a:hover,
   .site-footer__contact a:hover {
-    color: var(--color-sun);
-    text-decoration: underline;
+    color: var(--paper);
+    border-bottom-color: var(--marigold);
   }
 
   .site-footer__seal {
@@ -175,8 +187,8 @@ const year = 2026;
     justify-self: start;
     width: min(15rem, 70%);
     padding: var(--space-3);
-    background: var(--color-paper);
-    border-radius: var(--radius-0);
+    background: var(--paper);
+    border-radius: 0;
   }
 
   .site-footer__base {
@@ -195,7 +207,11 @@ const year = 2026;
   }
 
   .site-footer__base a {
-    color: var(--color-paper);
+    color: var(--paper);
+  }
+
+  .site-footer__base a:hover {
+    color: var(--marigold);
   }
 
   @media (min-width: 768px) {

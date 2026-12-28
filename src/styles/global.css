@@ -1,11 +1,10 @@
-/* Hallmark · v2.0.0 · theme: custom (by request) · idea: The D is a door · job: gather · hero: threshold split (custom) · nav: forest wayfinding bar with Explore and Gather panels · footer: address mast · posture: full-palette · copy: verbatim · fonts: Unbounded, Instrument Sans, Newsreader italic for scripture only */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, ten page templates risk drifting apart; fix: every page is built from the same wrap, square D-frame, plate and arc grammar */
+/* CDPC Puchong — poster-grade church. Black, logo teal and warm paper from the church logo; marigold for small highlights only. */
 
 /* Self-hosted variable fonts (SIL OFL 1.1, licences in src/assets/fonts/licenses/). */
 @font-face {
-  font-family: 'Unbounded';
-  src: url('../assets/fonts/unbounded-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 900;
+  font-family: 'Archivo';
+  src: url('../assets/fonts/archivo-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -23,61 +22,58 @@
   font-style: italic;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Newsreader';
-  src: url('../assets/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Newsreader';
-  src: url('../assets/fonts/newsreader-latin-wght-italic.woff2') format('woff2');
-  font-weight: 200 800;
-  font-style: italic;
-  font-display: swap;
-}
 
 :root {
-  /* Palette sampled from the church logo and extended into a working set. */
-  --color-forest-950: #071c15;
-  --color-forest-900: #0a241c;
-  --color-forest-800: #10362b;
-  --color-forest-700: #1a4638;
-  --color-logo: #47704c;
-  --color-logo-deep: #35563a;
-  --color-teal: #18a898;
-  --color-teal-bright: #27c2ae;
-  --color-teal-deep: #0a6b60;
-  --color-teal-ink: #063f39;
-  --color-sun: #f3b74a;
-  --color-sun-soft: #f8d48c;
-  --color-sun-deep: #dfa43c;
-  --color-paper: #f7efe1;
-  --color-paper-deep: #ece0cc;
-  --color-paper-line: #d6c7ae;
-  --color-ink: #11211b;
-  --color-ink-soft: #44544c;
-  --color-muted-light: #4a5a52;
-  --color-muted-dark: #b9c7bf;
-  --color-on-dark: #f7efe1;
-  --color-on-light: #11211b;
-  --color-focus-light: #0a6b60;
-  --color-focus-dark: #f3b74a;
-  --color-hairline-dark: rgb(247 239 225 / 0.2);
-  --color-hairline-light: rgb(17 33 27 / 0.16);
-  --color-shadow: rgb(7 28 21 / 0.3);
-  --color-scrim: rgb(7 28 21 / 0.74);
-  --color-hero-shade: rgb(7 28 21 / 0.5);
+  /* Palette from the church logo: sampled black, teal #14A694, warm paper, one marigold accent. */
+  --ink: #0a0a0a;
+  --ink-soft: #3d3d39;
+  --teal: #14a694;
+  --teal-deep: #0b675d;
+  --teal-ink: #063b35;
+  --paper: #faf7f0;
+  --paper-deep: #f0ebdd;
+  --paper-line: #d8d2c4;
+  --marigold: #f2b134;
+
+  /* Legacy token aliases keep the interior pages coherent with the poster palette. */
+  --color-forest-950: #050505;
+  --color-forest-900: var(--ink);
+  --color-forest-800: #1b1b1b;
+  --color-forest-700: #2a2a2a;
+  --color-logo: var(--ink);
+  --color-logo-deep: #202020;
+  --color-teal: var(--teal);
+  --color-teal-bright: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-ink: var(--teal-ink);
+  --color-sun: var(--teal);
+  --color-sun-soft: var(--paper);
+  --color-sun-deep: var(--teal-deep);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-paper-line: var(--paper-line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted-light: #5c5b55;
+  --color-muted-dark: #c7c1b4;
+  --color-on-dark: var(--paper);
+  --color-on-light: var(--ink);
+  --color-focus-light: var(--teal-deep);
+  --color-focus-dark: var(--marigold);
+  --color-hairline-dark: rgb(250 247 240 / 0.24);
+  --color-hairline-light: rgb(10 10 10 / 0.18);
+  --color-shadow: rgb(10 10 10 / 0.28);
+  --color-scrim: rgb(10 10 10 / 0.82);
+  --color-hero-shade: rgb(10 10 10 / 0.55);
 
   /* Type */
-  --font-display: 'Unbounded', 'Trebuchet MS', sans-serif;
+  --font-display: 'Archivo', 'Helvetica Neue', 'Segoe UI', sans-serif;
   --font-body: 'Instrument Sans', 'Segoe UI', Tahoma, sans-serif;
-  --font-scripture: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --text-hero: clamp(2.5rem, 1.15rem + 5.35vw, 6rem);
-  --text-section: clamp(2rem, 1.34rem + 2.7vw, 3.75rem);
-  --text-statement: clamp(1.75rem, 1.24rem + 2.1vw, 3rem);
-  --text-title: clamp(1.375rem, 1.14rem + 1vw, 2rem);
+  --font-scripture: 'Instrument Sans', 'Segoe UI', Tahoma, sans-serif;
+  --text-hero: clamp(2.9rem, 0.65rem + 11.2vw, 8rem);
+  --text-section: clamp(2.35rem, 1.05rem + 5.1vw, 5.5rem);
+  --text-statement: clamp(2rem, 1.2rem + 3.6vw, 4.25rem);
+  --text-title: clamp(1.45rem, 1.12rem + 1.35vw, 2.3rem);
   --text-subtitle: clamp(1.125rem, 1.04rem + 0.36vw, 1.375rem);
   --text-lede: clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem);
   --text-body: 1.0625rem;
@@ -104,28 +100,27 @@
   --space-28: 7rem;
   --space-32: 8rem;
   --gutter: clamp(1.25rem, 0.55rem + 2.4vw, 4.5rem);
-  --section-space: clamp(5rem, 3.3rem + 5.5vw, 8.5rem);
-  --section-space-sm: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  --section-space: clamp(4.5rem, 3rem + 5.5vw, 8.5rem);
+  --section-space-sm: clamp(3rem, 2.3rem + 3vw, 5rem);
   --pad-plate: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
   --pad-card: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
-  --pad-mast: clamp(4rem, 2.5rem + 6vw, 7.5rem);
-  --pad-mast-bottom: clamp(2.5rem, 1.5rem + 4vw, 5rem);
-  --pad-cols: clamp(2.5rem, 2rem + 2.5vw, 4rem);
-  --pad-page-head: clamp(3.5rem, 2.4rem + 4vw, 6.5rem);
-  --pad-hero: clamp(3rem, 2rem + 4.5vw, 5.5rem);
-  --pad-hero-bottom: clamp(3.5rem, 2.4rem + 5vw, 6.5rem);
+  --pad-mast: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+  --pad-mast-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  --pad-cols: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --pad-page-head: clamp(3rem, 2rem + 4.5vw, 6rem);
   --container: 86rem;
   --measure: 65ch;
-  --header-height: 4.75rem;
+  --header-height: 5rem;
 
   /* Shape and depth */
   --radius-0: 0px;
-  --radius-1: 4px;
-  --radius-2: 8px;
+  --radius-1: 0px;
+  --radius-2: 0px;
   --border-1: 1px;
   --border-2: 2px;
   --border-3: 3px;
-  --shadow-plate: 0 18px 40px -18px var(--color-shadow);
+  --shadow-plate: 10px 10px 0 0 var(--teal);
+  --arch-clip: polygon(50% 0%, 58% 4.5%, 66% 10%, 74% 18%, 82% 28%, 89% 40%, 94% 54%, 98% 68%, 100% 82%, 100% 100%, 0% 100%, 0% 82%, 2% 68%, 6% 54%, 11% 40%, 18% 28%, 26% 18%, 34% 10%, 42% 4.5%);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -156,16 +151,16 @@ html {
   overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + var(--space-6));
-  scrollbar-color: var(--color-logo) var(--color-paper);
-  background: var(--color-forest-950);
+  scrollbar-color: var(--teal) var(--ink);
+  background: var(--ink);
 }
 
 body {
   margin: 0;
   min-height: 100svh;
   overflow-x: clip;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 400;
@@ -175,10 +170,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+main {
+  display: block;
+}
+
 body::selection,
 body *::selection {
-  background: var(--color-sun);
-  color: var(--color-ink);
+  background: var(--marigold);
+  color: var(--ink);
 }
 
 img,
@@ -200,18 +199,25 @@ h5,
 h6 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
   overflow-wrap: break-word;
   text-wrap: balance;
   min-width: 0;
   color: inherit;
 }
 
+h1,
+h2 {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
 h1 {
   font-size: var(--text-hero);
-  line-height: 1.02;
 }
 
 h2 {
@@ -220,14 +226,14 @@ h2 {
 
 h3 {
   font-size: var(--text-title);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 h4 {
   font-size: 1.125rem;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 p {
@@ -249,12 +255,12 @@ ol {
 a {
   color: inherit;
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
-  transition: color var(--dur-1) linear, background-color var(--dur-1) linear, border-color var(--dur-1) linear;
+  text-underline-offset: 0.22em;
+  transition: color var(--dur-1) linear, background-color var(--dur-1) linear, border-color var(--dur-1) linear, transform var(--dur-2) var(--ease-out);
 }
 
 a:active {
-  opacity: 0.82;
+  opacity: 0.84;
 }
 
 button {
@@ -265,27 +271,27 @@ button {
 :focus-visible {
   outline: var(--border-3) solid var(--color-focus-light);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 .on-dark {
-  background: var(--color-forest-950);
-  color: var(--color-paper);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .on-forest {
-  background: var(--color-forest-900);
-  color: var(--color-paper);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .on-paper {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .on-paper-deep {
-  background: var(--color-paper-deep);
-  color: var(--color-ink);
+  background: var(--paper-deep);
+  color: var(--ink);
 }
 
 .on-dark :focus-visible,
@@ -304,8 +310,8 @@ button {
 .site-header *::selection,
 .site-footer ::selection,
 .site-footer *::selection {
-  background: var(--color-sun);
-  color: var(--color-forest-950);
+  background: var(--marigold);
+  color: var(--ink);
 }
 
 .skip-link {
@@ -314,18 +320,17 @@ button {
   top: var(--space-4);
   z-index: var(--z-skip);
   padding: var(--space-3) var(--space-5);
-  background: var(--color-sun);
-  color: var(--color-forest-950);
-  font-weight: 600;
+  background: var(--marigold);
+  color: var(--ink);
+  font-weight: 700;
   text-decoration: none;
-  border-radius: var(--radius-1);
   transform: translateY(calc(-100% - var(--space-8)));
   transition: transform var(--dur-1) var(--ease-out);
 }
 
 .skip-link:focus-visible {
   transform: translateY(0);
-  outline-color: var(--color-forest-950);
+  outline-color: var(--ink);
 }
 
 .wrap {
@@ -347,7 +352,7 @@ button {
 .lede {
   font-size: var(--text-lede);
   line-height: 1.5;
-  max-width: 34ch;
+  max-width: 38ch;
 }
 
 .prose {
@@ -373,23 +378,50 @@ button {
   font-weight: 400;
   line-height: 1.38;
   letter-spacing: 0;
+  text-transform: none;
 }
 
-/* Actions: one primary button recipe (sun fill, ink text), text links elsewhere. */
+/* The inverted-D box from the logo, used as the section marker. */
+.dmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.55rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.on-dark .dmark,
+.on-forest .dmark {
+  background: var(--teal);
+  color: var(--ink);
+}
+
+/* Actions: hard-edged poster blocks. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: 3rem;
-  padding: var(--space-2) var(--space-6);
+  padding: 0.7rem 1.35rem;
   border: var(--border-2) solid transparent;
-  border-radius: var(--radius-1);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: 0;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -408,63 +440,67 @@ button {
 }
 
 .btn--primary {
-  background: var(--color-sun);
-  color: var(--color-ink);
-  border-color: var(--color-sun);
+  background: var(--teal);
+  color: var(--ink);
+  border-color: var(--teal);
 }
 
 .btn--primary:hover {
-  background: var(--color-sun-soft);
-  border-color: var(--color-sun-soft);
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--marigold);
 }
 
 .btn--outline-dark {
   background: transparent;
-  color: var(--color-paper);
-  border-color: var(--color-paper);
+  color: var(--paper);
+  border-color: var(--paper);
 }
 
 .btn--outline-dark:hover {
-  background: var(--color-paper);
-  color: var(--color-forest-950);
+  background: var(--teal);
+  color: var(--ink);
+  border-color: var(--teal);
 }
 
 .btn--dark {
-  background: var(--color-forest-900);
-  color: var(--color-paper);
-  border-color: var(--color-forest-900);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
 
 .btn--dark:hover {
-  background: var(--color-forest-800);
-  border-color: var(--color-forest-800);
+  background: var(--teal);
+  color: var(--ink);
+  border-color: var(--teal);
 }
 
 .btn--outline-light {
   background: transparent;
-  color: var(--color-ink);
-  border-color: var(--color-ink);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .btn--outline-light:hover {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .link {
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
 
 .link:hover {
-  color: var(--color-teal-deep);
+  color: var(--teal-deep);
+  text-decoration-color: var(--marigold);
 }
 
 .on-dark .link:hover,
 .on-forest .link:hover {
-  color: var(--color-sun);
+  color: var(--marigold);
 }
 
 .link-plain {
@@ -495,13 +531,14 @@ button {
   gap: var(--space-4) var(--space-6);
 }
 
-/* Shared page masthead used below the home page. */
+/* Shared masthead below the home page: ink band, D marker, oversized type, fish arcs. */
 .page-head {
   position: relative;
   overflow: clip;
-  background: var(--color-forest-900);
-  color: var(--color-paper);
+  background: var(--ink);
+  color: var(--paper);
   padding-block: var(--pad-page-head);
+  border-bottom: 4px solid var(--teal);
 }
 
 .page-head__inner {
@@ -511,45 +548,53 @@ button {
   gap: var(--space-5);
 }
 
+.page-head__title {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(0.85rem, 1.8vw, 1.5rem);
+  align-items: start;
+}
+
+.page-head__title .dmark {
+  width: clamp(2.4rem, 1.7rem + 2.2vw, 4rem);
+  height: clamp(2.4rem, 1.7rem + 2.2vw, 4rem);
+  font-size: clamp(1.55rem, 1.1rem + 1.4vw, 2.6rem);
+  margin-top: 0.1em;
+}
+
 .page-head h1 {
-  font-size: clamp(2.25rem, 1.5rem + 3.3vw, 4.25rem);
-  max-width: 16ch;
+  font-size: clamp(2.6rem, 1.1rem + 6.2vw, 6.75rem);
+  max-width: 15ch;
 }
 
 .page-head--compact h1 {
-  font-size: clamp(1.75rem, 1.22rem + 2.3vw, 3.25rem);
-  line-height: 1.08;
-  max-width: 26ch;
+  font-size: clamp(1.9rem, 1.1rem + 3.3vw, 4.25rem);
+  line-height: 0.94;
+  max-width: 24ch;
   overflow-wrap: anywhere;
 }
 
 .page-head__lede {
   font-size: var(--text-lede);
   line-height: 1.5;
-  max-width: 42ch;
-  color: var(--color-paper);
+  max-width: 48ch;
+  color: var(--paper);
+  margin: 0;
 }
 
-.page-head__arc {
+.page-head__arcs {
   position: absolute;
-  right: -12%;
-  top: 50%;
-  width: min(52rem, 70vw);
-  aspect-ratio: 1;
-  border: var(--border-2) solid var(--color-teal);
-  border-radius: 50%;
-  transform: translateY(-50%);
-  opacity: 0.45;
+  top: -22%;
+  right: -14%;
+  width: min(68rem, 95vw);
+  height: 150%;
+  color: var(--teal);
+  opacity: 0.85;
   pointer-events: none;
 }
 
-.page-head__arc::after {
-  content: '';
-  position: absolute;
-  inset: 12%;
-  border: var(--border-2) solid var(--color-sun);
-  border-radius: 50%;
-  opacity: 0.75;
+.page-head__arcs .arc-accent {
+  stroke: var(--marigold);
 }
 
 /* Visible back link at the top of detail mastheads. */
@@ -564,9 +609,8 @@ button {
   font-size: var(--text-small);
   font-weight: 600;
   line-height: 1.2;
-  color: var(--color-paper);
+  color: var(--paper);
   text-decoration: none;
-  border-radius: var(--radius-1);
 }
 
 .back-link svg {
@@ -575,18 +619,18 @@ button {
 }
 
 .back-link:hover {
-  color: var(--color-sun);
+  color: var(--marigold);
 }
 
 .back-link:hover svg {
   transform: translateX(-3px);
 }
 
-/* Hero load moment: from visible default, never hidden at rest. */
+/* One entrance animation for the hero; motion only when the visitor allows it. */
 @keyframes rise {
   from {
     opacity: 0.001;
-    transform: translateY(14px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -597,7 +641,7 @@ button {
 @keyframes settle {
   from {
     opacity: 0.001;
-    transform: scale(1.035);
+    transform: scale(1.03);
   }
   to {
     opacity: 1;

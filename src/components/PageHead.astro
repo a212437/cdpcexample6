@@ -11,8 +11,13 @@ interface Props {
 const { title, lede, back, compact = false } = Astro.props;
 ---
 
-<section class:list={['page-head', { 'page-head--compact': compact }]}>
-  <div class="page-head__arc" aria-hidden="true"></div>
+<section class:list={['page-head', 'on-dark', { 'page-head--compact': compact }]}>
+  <svg class="page-head__arcs" viewBox="0 0 1200 620" fill="none" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+    <path d="M-40 520C180 180 620 60 1240 170" stroke="currentColor" stroke-width="7" />
+    <path d="M-60 250C330 420 720 480 1260 360" stroke="currentColor" stroke-width="7" />
+    <path d="M160 600C380 360 760 330 1120 470" stroke="currentColor" stroke-width="7" />
+    <path class="arc-accent" d="M-20 420C300 160 760 120 1220 60" stroke="currentColor" stroke-width="3" />
+  </svg>
   <div class="wrap page-head__inner">
     {back && (
       <a class="back-link" href={href(back.href)}>
@@ -22,7 +27,10 @@ const { title, lede, back, compact = false } = Astro.props;
         <span>{back.label}</span>
       </a>
     )}
-    <h1>{title}</h1>
+    <div class="page-head__title">
+      <span class="dmark" aria-hidden="true">D</span>
+      <h1>{title}</h1>
+    </div>
     {lede && <p class="page-head__lede">{lede}</p>}
   </div>
 </section>

@@ -1,6 +1,6 @@
 ---
 import { canonical, href, assetUrl, jsonLd } from '@/lib/site';
-import unboundedFont from '@/assets/fonts/unbounded-latin-wght-normal.woff2?url';
+import archivoFont from '@/assets/fonts/archivo-latin-wght-normal.woff2?url';
 import instrumentFont from '@/assets/fonts/instrument-sans-latin-wght-normal.woff2?url';
 
 interface Props {
@@ -68,7 +68,7 @@ const blocks = [churchLd, ...extraLd];
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonicalUrl} />
-<meta name="theme-color" content="#071c15" />
+<meta name="theme-color" content="#0a0a0a" />
 <meta name="color-scheme" content="light" />
 <meta name="generator" content={Astro.generator} />
 <meta property="og:type" content={type} />
@@ -82,6 +82,6 @@ const blocks = [churchLd, ...extraLd];
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
 <link rel="sitemap" type="application/xml" href={href('sitemap.xml')} />
-<link rel="preload" href={unboundedFont} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={archivoFont} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={instrumentFont} as="font" type="font/woff2" crossorigin />
 {blocks.map((block) => <script type="application/ld+json" set:html={jsonLd(block)} />)}
